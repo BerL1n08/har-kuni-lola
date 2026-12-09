@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6DA">
+<title>Kamola uchun lolalar 🌷</title>
+<meta property="og:title" content="Har kuni bitta lola 🌷">
+<meta property="og:description" content="Kamola uchun — har kuni yangi lola ochiladi">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #4A3410;
+    --ink-soft: #7D6438;
+    --line: #F1E0AF;
+    --card: rgba(255, 253, 247, 0.9);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh; background: #FFF7DE; color: var(--ink);
+    font: 16px/1.5 "Nunito", system-ui, sans-serif; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(520px 380px at 100% 0%, #FFE1E8 0%, transparent 70%),
+      radial-gradient(520px 420px at 0% 30%, #FFEDA8 0%, transparent 70%),
+      linear-gradient(180deg, #FFFBF0 0%, #FFF3D2 100%);
+  }
+  .petals { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .petal { position: absolute; top: -40px; animation: fall linear infinite; }
+  .petal > i { display: block; animation: sway ease-in-out infinite alternate; }
+  .petal svg { display: block; width: 100%; height: 100%; }
+  @keyframes fall { to { transform: translateY(calc(100dvh + 80px)) rotate(320deg); } }
+  @keyframes sway { from { transform: translateX(-22px) rotate(-20deg); } to { transform: translateX(22px) rotate(25deg); } }
+  @keyframes wind { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+  main {
+    position: relative; z-index: 1; min-height: 100dvh;
+    max-width: 440px; margin: 0 auto;
+    padding: 22px 16px calc(28px + var(--safe-b));
+    display: grid; gap: 16px; align-content: start;
+  }
+  header { text-align: center; padding-top: 6px; }
+  .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #FFF3C9; border: 1px solid var(--line); color: #9A6B00;
+    font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  }
+  h1 { margin: 10px 0 0; font: italic 700 clamp(32px, 9vw, 40px)/1.1 "Cormorant Garamond", serif; color: #6B4706; }
+  .name { font: 700 clamp(44px, 13vw, 56px)/1 "Dancing Script", cursive; background: linear-gradient(180deg, #E29A00, #B56A00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card {
+    position: relative; background: var(--card);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid var(--line); border-radius: 30px; padding: 24px 20px 24px; text-align: center;
+    box-shadow: 0 24px 50px -22px rgba(201, 131, 0, .45), inset 0 1px 0 #fff;
+  }
+  .card.enter { animation: enter .6s cubic-bezier(.2, .9, .3, 1.15) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  .daylabel { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B08A3E; }
+  .bloom-wrap { margin: 4px auto 0; width: 150px; height: 180px; animation: wind 3.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  #bloom { width: 100%; height: 100%; overflow: visible; }
+  #bloom .pl, #bloom .pr, #bloom .heart { transform-box: view-box; transition: transform 1.6s cubic-bezier(.3, 1.2, .5, 1), opacity 1.6s; }
+  #bloom .glow { transition: opacity 1.6s; }
+  #bloom .pl { transform-origin: 60px 96px; transform: rotate(calc(6deg - var(--p, 0) * 42deg)); }
+  #bloom .pr { transform-origin: 60px 96px; transform: rotate(calc(-6deg + var(--p, 0) * 42deg)); }
+  #bloom .heart { transform-origin: 60px 70px; opacity: var(--p, 0); transform: scale(calc(.5 + var(--p, 0) * .6)); }
+  #bloom .glow { opacity: calc(var(--p, 0) * .95); }
+
+  .title { margin: 6px 0 0; font: italic 700 30px/1.1 "Cormorant Garamond", serif; color: #6B4706; }
+  .msg {
+    margin: 12px auto 0; max-width: 330px; min-height: 3em;
+    font-size: 17px; line-height: 1.55; color: var(--ink);
+  }
+  .msg span { opacity: 0; transition: opacity .5s; }
+  .msg span.on { opacity: 1; }
+  .sign { margin-top: 10px; font: 700 24px "Dancing Script", cursive; color: #B56A00; opacity: 0; transition: opacity .8s .2s; }
+  .sign.on { opacity: 1; }
+  .next {
+    margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: #FFF2C8;
+    font-size: 14px; color: var(--ink-soft); font-weight: 700;
+  }
+  .next b { font-variant-numeric: tabular-nums; color: #8A5E00; }
+
+  /* bouquet */
+  .bouquet-card { padding-bottom: 18px; }
+  .bouquet-card h2 { margin: 0; font: italic 700 26px "Cormorant Garamond", serif; color: #6B4706; }
+  .count { font-size: 13px; color: var(--ink-soft); font-weight: 700; margin-top: 2px; }
+  #vase { display: block; width: 100%; max-width: 300px; height: auto; margin: 4px auto 0; overflow: visible; }
+  #vase .stem-t { cursor: pointer; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+  #vase .stem-t.sel use { filter: drop-shadow(0 0 6px rgba(255, 190, 30, .9)); }
+  #vase .stem-t.grow { animation: grow 1.2s cubic-bezier(.3, 1.3, .5, 1) both; }
+  @keyframes grow { from { opacity: 0; transform: translateY(40px) scale(.6); } to { opacity: 1; transform: none; } }
+  .pills { display: flex; justify-content: center; gap: 5px; margin-top: 12px; }
+  .pill {
+    -webkit-appearance: none; appearance: none; flex: 0 1 38px; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font: 800 15px "Nunito", sans-serif; cursor: pointer; display: grid; place-items: center;
+    touch-action: manipulation; transition: transform .2s;
+  }
+  .pill:active { transform: scale(.94); }
+  .pill.open { background: linear-gradient(180deg, #FFE27A, #FFC21A); border-color: #F2B300; color: #4A3000; }
+  .pill.today { box-shadow: 0 0 0 3px rgba(245, 183, 10, .35); }
+  .pill.sel { outline: 2.5px solid #B56A00; outline-offset: 2px; }
+  .pill:disabled { background: #F7F0DC; color: #C9B58A; cursor: default; font-size: 13px; }
+  .pill:focus-visible { outline: 3px solid rgba(245, 183, 10, .45); outline-offset: 2px; }
+
+  .fx { position: fixed; z-index: 40; pointer-events: none; left: 0; top: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .petal, .petal > i, .bloom-wrap { animation: none !important; }
+    .petals { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gCenter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEB8A"/><stop offset=".55" stop-color="#FFCB33"/><stop offset="1" stop-color="#F09E00"/>
+    </linearGradient>
+    <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE066"/><stop offset=".6" stop-color="#FFBE1A"/><stop offset="1" stop-color="#E89200"/>
+    </linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF4B8"/><stop offset="1" stop-color="#FFF4B8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gVase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".7"/>
+    </linearGradient>
+    <symbol id="tulip" viewBox="0 0 60 140">
+      <path d="M30 58 C31 90 29 112 30 140" stroke="#6FA35A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M30 122 C12 110 8 90 14 74 C20 92 26 104 30 112 Z" fill="#8DBF73"/>
+      <path d="M30 132 C48 120 54 100 48 86 C42 102 36 114 30 124 Z" fill="#7AAE63"/>
+      <path d="M30 6 C42 12 47 34 43 56 C38 63 22 63 17 56 C13 34 18 12 30 6 Z" fill="url(#gCenter)"/>
+      <path d="M14 20 C22 25 30 40 30 62 C20 62 12 56 10 46 C8 36 10 26 14 20 Z" fill="url(#gSide)"/>
+      <path d="M46 20 C38 25 30 40 30 62 C40 62 48 56 50 46 C52 36 50 26 46 20 Z" fill="url(#gSide)"/>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 20 28"><path d="M10 1 C17 6 19 16 15 24 C13 27 7 27 5 24 C1 16 3 6 10 1 Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <span class="badge">Har kuni bitta lola</span>
+    <div class="name" id="hName">Kamola</div>
+  </header>
+
+  <section class="card enter" id="today" aria-live="polite">
+    <div class="daylabel" id="dayLabel"></div>
+    <div class="bloom-wrap">
+      <svg id="bloom" viewBox="0 0 120 150" aria-hidden="true">
+        <circle class="glow" cx="60" cy="62" r="56" fill="url(#gGlow)"/>
+        <path d="M60 95 C61 115 59 132 60 150" stroke="#6FA35A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M60 140 C36 128 30 106 38 90 C44 110 52 122 60 130 Z" fill="#8DBF73"/>
+        <path d="M60 148 C84 136 90 114 82 98 C76 118 68 130 60 138 Z" fill="#7AAE63"/>
+        <path d="M60 20 C78 28 84 62 78 92 C72 100 48 100 42 92 C36 62 42 28 60 20 Z" fill="url(#gCenter)"/>
+        <path class="heart" d="M60 80 C49 72 48 61 55 60 C58 60 60 62 60 65 C60 62 62 60 65 60 C72 61 71 72 60 80 Z" fill="#E7889D"/>
+        <path class="pl" d="M38 32 C50 38 60 58 60 96 C46 96 36 88 33 74 C30 58 32 42 38 32 Z" fill="url(#gSide)"/>
+        <path class="pr" d="M82 32 C70 38 60 58 60 96 C74 96 84 88 87 74 C90 58 88 42 82 32 Z" fill="url(#gSide)"/>
+      </svg>
+    </div>
+    <h1 class="title" id="title"></h1>
+    <p class="msg" id="msg"></p>
+    <div class="sign" id="sign"></div>
+    <div class="next" id="next" hidden></div>
+  </section>
+
+  <section class="card bouquet-card" id="bouquet">
+    <h2>Guldastangiz</h2>
+    <div class="count" id="count"></div>
+    <svg id="vase" viewBox="0 0 300 300" role="img" aria-label="Yig‘ilgan lolalar guldastasi">
+      <g id="stems"></g>
+      <path d="M96 212 C88 250 96 292 124 296 L176 296 C204 292 212 250 204 212 Z" fill="url(#gVase)" stroke="#E6CF92" stroke-width="2"/>
+      <path d="M100 250 C104 280 112 292 126 293 L174 293 C188 292 196 280 200 250 Z" fill="#DDEFF3" opacity=".55"/>
+      <path d="M92 210 L208 210" stroke="#E6CF92" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 224 C132 214 120 222 128 232 C134 238 146 230 150 224 C154 230 166 238 172 232 C180 222 168 214 150 224 Z" fill="#F7B6C2"/>
+      <path d="M150 224 L140 252 M150 224 L160 252" stroke="#F7B6C2" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="150" cy="225" r="5" fill="#E7889D"/>
+    </svg>
+    <div class="pills" id="pills" role="group" aria-label="Kunlar"></div>
+  </section>
+</main>
+
+<script>
+/* ====== SOZLAMALAR ====== */
+const CONFIG = {
+  name: "Kamola",
+  from: "Abdulla",
+  start: "2026-12-09"   // 1-lola ochiladigan kun (YYYY-OY-KUN)
+};
+const DAYS = [
+  "Birinchi lola — sizga 🌷 Bugungi kuningiz ham xuddi shu lola kabi yorug‘ va iliq o‘tsin.",
+  "Siz bilan yozishish kunimning eng yoqimli qismiga aylanib qolyapti. Bunga sekin-asta o‘rganib qolyapman 🙂",
+  "Bilasizmi, sariq lola quyoshni eslatadi. Bugun havo qanday bo‘lmasin, kayfiyatingiz quyoshli bo‘lsin ☀️",
+  "Bugungi iltimosim: o‘zingizga bir piyola issiq choy damlang va bir oz hech narsani o‘ylamay dam oling. Siz bunga arziysiz 🍵",
+  "Qaysi koreys serialida o‘sha lolalar chiqqanini hali aytmadingiz-a 😄 Men hali ham kutyapman.",
+  "Shoshilmaymiz. Har kuni bir-birimizni bir oz ko‘proq taniymiz — menga aynan shunisi yoqyapti.",
+  "Yettinchi lola — guldasta to‘ldi 💛 Yetti kun, yetti lola va bitta Kamola. Shu kunlarda men bilan gaplashganingiz uchun rahmat."
+];
+/* ======================== */
+
+const $ = (s) => document.querySelector(s);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const TOTAL = DAYS.length;
+$("#hName").textContent = CONFIG.name;
+
+function localMidnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+const [sy, sm, sd] = CONFIG.start.split("-").map(Number);
+const START = new Date(sy, sm - 1, sd);
+const dateOf = (n) => { const d = new Date(START); d.setDate(START.getDate() + n - 1); return d; };
+const fmt = (d) => d.getDate() + "-" + MONTHS[d.getMonth()];
+
+// Bugun nechanchi kun (1..7). Faqat kompyuterda sinash uchun: ?kun=3
+let today = Math.floor((localMidnight(new Date()) - START) / 86400000) + 1;
+const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const forced = Number(new URLSearchParams(location.search).get("kun"));
+if (isLocal && forced) today = forced;
+const opened = Math.max(0, Math.min(TOTAL, today));
+
+/* --- falling petals --- */
+(function petals() {
+  if (reduceMotion) return;
+  const box = $("#petals");
+  const colors = ["#FFD233", "#FFC21A", "#FFE27A", "#FFD233", "#F7B6C2", "#FFE9A6"];
+  const n = window.innerWidth < 500 ? 10 : 16;
+  for (let i = 0; i < n; i++) {
+    const s = 10 + Math.random() * 12, el = document.createElement("div");
+    el.className = "petal";
+    el.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s * 1.4}px;opacity:${(0.5 + Math.random() * 0.4).toFixed(2)};animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 20}s`;
+    el.innerHTML = `<i style="animation-duration:${(2 + Math.random() * 2).toFixed(1)}s"><svg fill="${colors[i % colors.length]}"><use href="#petal"/></svg></i>`;
+    box.appendChild(el);
+  }
+})();
+
+function burst(x, y, n = 26) {
+  if (reduceMotion) return;
+  const colors = ["#FFD233", "#FFC21A", "#FFE27A", "#F7B6C2", "#E7889D", "#FFFFFF"];
+  for (let i = 0; i < n; i++) {
+    const s = 10 + Math.random() * 12, el = document.createElement("div");
+    el.className = "fx"; el.style.width = s + "px"; el.style.height = (s * 1.4) + "px";
+    el.innerHTML = `<svg width="100%" height="100%" fill="${colors[i % colors.length]}"><use href="#petal"/></svg>`;
+    document.body.appendChild(el);
+    const a = Math.random() * Math.PI * 2, r = 110 + Math.random() * 170, dx = Math.cos(a) * r, dy = Math.sin(a) * r - 60;
+    el.animate([
+      { transform: `translate(${x}px,${y}px) scale(.6)`, opacity: 1 },
+      { transform: `translate(${x + dx}px,${y + dy}px) rotate(${Math.random() * 540 - 270}deg)`, opacity: 1, offset: .6 },
+      { transform: `translate(${x + dx * 1.1}px,${y + dy + 160}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+    ], { duration: 1400 + Math.random() * 700, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => el.remove();
+  }
+}
+
+/* --- vase --- */
+const SLOTS = [ // [burchak, qo'shimcha poya uzunligi] — 1..7-kun tartibida
+  [0, 70], [-14, 52], [14, 52], [-28, 34], [28, 34], [-40, 16], [40, 16]
+];
+function drawVase(sel, growDay) {
+  const g = $("#stems"); g.innerHTML = "";
+  // orqadagilar avval chizilsin: chetdagilar (katta indeks) birinchi
+  const order = [...Array(opened).keys()].sort((a, b) => b - a);
+  for (const i of order) {
+    const [ang, ext] = SLOTS[i], base = 262, top = base - ext;
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    el.setAttribute("transform", `rotate(${ang} 150 ${base})`);
+    el.innerHTML = `<g class="stem-t${i + 1 === sel ? " sel" : ""}${i + 1 === growDay ? " grow" : ""}" data-day="${i + 1}" style="transform-origin:150px ${base}px">
+        <line x1="150" y1="${base}" x2="150" y2="${top}" stroke="#6FA35A" stroke-width="3" stroke-linecap="round"/>
+        <use href="#tulip" x="125" y="${top - 116.7}" width="50" height="116.7"/>
+        <rect x="125" y="${top - 116.7}" width="50" height="${116.7 + ext}" fill="transparent"/>
+      </g>`;
+    g.appendChild(el);
+  }
+  g.querySelectorAll(".stem-t").forEach(t => t.addEventListener("click", () => show(Number(t.dataset.day), true)));
+  $("#count").textContent = opened + " / " + TOTAL + " lola";
+}
+
+/* --- pills --- */
+function drawPills(sel) {
+  const box = $("#pills"); box.innerHTML = "";
+  for (let n = 1; n <= TOTAL; n++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pill";
+    if (n <= opened) {
+      b.classList.add("open"); b.textContent = n;
+      b.setAttribute("aria-label", n + "-lola, " + fmt(dateOf(n)));
+      if (n === sel) { b.classList.add("sel"); b.setAttribute("aria-current", "true"); }
+      if (n === today) b.classList.add("today");
+      b.onclick = () => show(n, true);
+    } else {
+      b.disabled = true; b.textContent = "🔒";
+      b.setAttribute("aria-label", n + "-lola " + fmt(dateOf(n)) + " kuni ochiladi");
+    }
+    box.appendChild(b);
+  }
+}
+
+/* --- main card --- */
+let typeTimer;
+function show(n, scroll) {
+  const card = $("#today"), bloom = $("#bloom"), msg = $("#msg"), sign = $("#sign");
+  card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  clearTimeout(typeTimer);
+  sign.classList.remove("on");
+  bloom.style.setProperty("--p", 0);
+
+  if (n < 1) { // hali boshlanmagan
+    $("#dayLabel").textContent = "Tez orada";
+    $("#title").textContent = "Lola hali uxlayapti…";
+    msg.textContent = "Birinchi lola " + fmt(START) + " kuni ochiladi 🌙";
+    sign.textContent = "";
+  } else {
+    $("#dayLabel").textContent = n + "-kun · " + fmt(dateOf(n));
+    $("#title").textContent = n === TOTAL ? "Guldasta to‘ldi" : n + "-lola";
+    const words = DAYS[n - 1].split(" ");
+    msg.innerHTML = words.map(w => `<span>${w.replace(/</g, "&lt;")}</span>`).join(" ");
+    const spans = [...msg.children];
+    requestAnimationFrame(() => requestAnimationFrame(() => bloom.style.setProperty("--p", 1)));
+    let i = 0;
+    const step = () => {
+      if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 70); }
+      else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); }
+    };
+    typeTimer = setTimeout(step, reduceMotion ? 0 : 700);
+    if (n === TOTAL && !reduceMotion) setTimeout(() => {
+      const r = bloom.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 40);
+    }, 900);
+  }
+  drawPills(n);
+  drawVase(n, scroll ? 0 : n);
+  if (scroll) window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+/* --- countdown to next tulip --- */
+function tick() {
+  const next = $("#next");
+  if (today >= TOTAL) { next.hidden = false; next.textContent = "Hammasi " + TOTAL + " ta lola ochildi 💛 Istalganini guldastadan bosib qayta o‘qishingiz mumkin."; return; }
+  const target = today < 1 ? START : new Date(localMidnight(new Date()).getTime() + 86400000);
+  let s = Math.max(0, Math.floor((target - new Date()) / 1000));
+  if (s === 0) { if (!(isLocal && forced)) location.reload(); return; }
+  const h = String(Math.floor(s / 3600)).padStart(2, "0"), m = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+  next.hidden = false;
+  next.innerHTML = (today < 1 ? "Birinchi lolagacha" : "Keyingi lola ertaga ochiladi ·") + ` <b>${h}:${m}:${ss}</b> qoldi`;
+}
+
+show(Math.min(Math.max(today, 0), TOTAL), false);
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
