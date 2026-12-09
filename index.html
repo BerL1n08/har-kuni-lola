@@ -348,10 +348,16 @@ function drawVase(sel, growDay) {
   const order = [...Array(opened).keys()].sort((a, b) => SLOTS[b][1] - SLOTS[a][1]);
   for (const i of order) {
     const [ang, ext] = SLOTS[i], base = 262, top = base - ext;
+    // barg: vaza ichidan chiqib turadi, chap-o'ng navbat bilan; uzunligi biroz har xil
+    const s = (ang < 0 || (ang === 0 && i % 2)) ? -1 : 1, L = 1 + (i % 3) * .12;
+    const x = (d) => 150 + s * d * L, y = (d) => 236 - d * L;
+    const leaf = `<path d="M150 236 C${x(18)} ${y(14)} ${x(25)} ${y(36)} ${x(21)} ${y(60)} C${x(12)} ${y(40)} ${x(6)} ${y(22)} 150 228 Z" fill="url(#gLeaf)"/>
+        <path d="M150 233 C${x(14)} ${y(20)} ${x(18)} ${y(38)} ${x(19)} ${y(54)}" fill="none" stroke="#CBE5B2" stroke-opacity=".5" stroke-width="1"/>`;
     const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
     el.setAttribute("transform", `rotate(${ang} 150 ${base})`);
     el.innerHTML = `<g class="stem-t${i + 1 === sel ? " sel" : ""}${i + 1 === growDay ? " grow" : ""}" data-day="${i + 1}" style="transform-origin:150px ${base}px">
         <line x1="150" y1="${base}" x2="150" y2="${top}" stroke="#6FA35A" stroke-width="3" stroke-linecap="round"/>
+        ${leaf}
         <use href="#tulip" x="120" y="${top - 90}" width="60" height="90"/>
         <rect x="126" y="${top - 82}" width="48" height="${82 + ext}" fill="transparent"/>
       </g>`;
