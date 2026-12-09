@@ -124,6 +124,24 @@
   .pill:focus-visible { outline: 3px solid rgba(245, 183, 10, .45); outline-offset: 2px; }
 
   .fx { position: fixed; z-index: 40; pointer-events: none; left: 0; top: 0; }
+
+  /* "Pastda guldasta bor" eslatmasi */
+  .scroll-hint {
+    position: fixed; left: 50%; bottom: calc(18px + var(--safe-b)); z-index: 20;
+    transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    min-height: 50px; padding: 10px 20px 10px 14px; border: 0; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(180deg, #FFD54A, #F4AF00); color: #4A3000;
+    font: 800 15px "Nunito", sans-serif;
+    box-shadow: 0 14px 28px -10px rgba(200, 130, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .7);
+    transition: opacity .6s, transform .6s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .scroll-hint.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .scroll-hint svg { width: 18px; height: 32px; flex: none; }
+  .scroll-hint .arrow { display: inline-block; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  .scroll-hint:focus-visible { outline: 3px solid rgba(181, 106, 0, .5); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .scroll-hint .arrow { animation: none; } }
   @media (prefers-reduced-motion: reduce) {
     .petal, .petal > i, .bloom-wrap { animation: none !important; }
     .petals { display: none; }
@@ -258,6 +276,11 @@
     <div class="pills" id="pills" role="group" aria-label="Kunlar"></div>
   </section>
 </main>
+
+<button class="scroll-hint" id="scrollHint" type="button">
+  <svg viewBox="48 40 104 190" aria-hidden="true"><use href="#tulip" width="200" height="300"/></svg>
+  Guldastangizni ko‘ring <span class="arrow" aria-hidden="true">↓</span>
+</button>
 
 <script>
 /* ====== SOZLAMALAR ====== */
@@ -415,7 +438,7 @@ function show(n, scroll) {
     let i = 0;
     const step = () => {
       if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 130); }
-      else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); }
+      else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); setTimeout(offerHint, 900); }
     };
     typeTimer = setTimeout(step, reduceMotion ? 0 : 3200);   // gul yarim ochilganda matn boshlanadi
     if (n === TOTAL && !reduceMotion) setTimeout(() => {
@@ -485,6 +508,20 @@ try {
     body: JSON.stringify({ event: "lola", data: { day, total: TOTAL, device, me: isMe } }), keepalive: true
   }).catch(() => {});
 })();
+
+/* --- "Pastda guldasta bor" eslatmasi: guldasta bir marta ko'rilgach yo'qoladi --- */
+let bouquetSeen = false;
+const hintBtn = $("#scrollHint");
+function offerHint() { if (!bouquetSeen && opened > 0) hintBtn.classList.add("show"); }
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) { bouquetSeen = true; hintBtn.classList.remove("show"); }
+  }, { threshold: .45 }).observe($("#bouquet"));
+}
+hintBtn.addEventListener("click", () => {
+  $("#bouquet").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+});
+setTimeout(offerHint, 12000);   // gap hali tugamagan bo'lsa ham, 12 soniyadan keyin eslatadi
 
 show(Math.min(Math.max(today, 0), TOTAL), false);
 tick(); setInterval(tick, 1000);
