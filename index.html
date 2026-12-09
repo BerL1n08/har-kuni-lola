@@ -437,10 +437,10 @@ function show(n, scroll) {
     requestAnimationFrame(() => requestAnimationFrame(() => bloom.style.setProperty("--p", 1)));
     let i = 0;
     const step = () => {
-      if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 130); }
+      if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 100); }
       else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); setTimeout(offerHint, 900); }
     };
-    typeTimer = setTimeout(step, reduceMotion ? 0 : 3200);   // gul yarim ochilganda matn boshlanadi
+    typeTimer = setTimeout(step, reduceMotion ? 0 : 2000);   // 2-soniyadan matn boshlanadi
     if (n === TOTAL && !reduceMotion) setTimeout(() => {
       const r = bloom.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 40);
     }, 6300);
