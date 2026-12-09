@@ -354,16 +354,51 @@ function tick() {
   next.innerHTML = (today < 1 ? "Birinchi lolagacha" : "Keyingi lola ertaga ochiladi ·") + ` <b>${h}:${m}:${ss}</b> qoldi`;
 }
 
-/* --- Abdullaga xabar: sahifa ochilganda, kuniga bir marta --- */
-(function notifyOpen() {
+/* --- Qaysi telefon (faqat turi, joylashuv emas) --- */
+async function deviceInfo() {
+  const ua = navigator.userAgent;
+  let model = "", os = "", app = "";
+  try {
+    const uad = navigator.userAgentData;
+    if (uad && uad.getHighEntropyValues) {
+      const h = await uad.getHighEntropyValues(["model", "platformVersion"]);
+      model = (h.model || "").trim();
+      if (uad.platform === "Android" && h.platformVersion) os = "Android " + h.platformVersion.split(".")[0];
+    }
+  } catch (e) {}
+  if (/iPhone/.test(ua)) { model = "iPhone"; const m = ua.match(/OS (\d+)_(\d+)/); os = m ? "iOS " + m[1] + "." + m[2] : "iOS"; }
+  else if (/iPad/.test(ua)) { model = "iPad"; }
+  else if (/Android/.test(ua)) {
+    if (!model) { const m = ua.match(/Android [\d.]+; ([^;)]+)/); if (m && m[1].trim() !== "K") model = m[1].replace(/ Build.*/, "").trim(); }
+    if (!os) { const m = ua.match(/Android ([\d.]+)/); os = m ? "Android " + m[1] : "Android"; }
+  } else { model = /Windows/.test(ua) ? "Kompyuter (Windows)" : /Mac/.test(ua) ? "Kompyuter (Mac)" : "Kompyuter"; }
+  if (/^SM-/.test(model)) model = "Samsung " + model;
+  if (/Instagram/.test(ua)) app = "Instagram ichida";
+  else if (/Telegram/i.test(ua) || typeof window.TelegramWebviewProxy !== "undefined") app = "Telegram ichida";
+  else if (/CriOS|Chrome/.test(ua)) app = "Chrome";
+  else if (/Safari/.test(ua)) app = "Safari";
+  return [model || "Telefon", os, app].filter(Boolean).join(" · ").slice(0, 80);
+}
+
+/* --- Abdullaning telefonini belgilash: linkni bir marta ?men bilan oching --- */
+let isMe = false;
+try {
+  if (/[?&]men\b/.test(location.search)) {
+    localStorage.setItem("lola-men", "1");
+    history.replaceState(null, "", location.pathname);
+  }
+  isMe = localStorage.getItem("lola-men") === "1";
+} catch (e) {}
+
+/* --- Abdullaga xabar: sahifa har ochilganda --- */
+(async function notifyOpen() {
   if (!CONFIG.notifyUrl || isLocal) return;           // kompyuterda sinaganda yubormaydi
   const day = Math.max(0, Math.min(TOTAL, today));
-  const key = "lola-xabar-" + localMidnight(new Date()).toDateString();
-  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  const device = await deviceInfo();
   fetch(CONFIG.notifyUrl, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ event: "lola", data: { day } }), keepalive: true
-  }).then(r => { if (r.ok) try { localStorage.setItem(key, "1"); } catch (e) {} }).catch(() => {});
+    body: JSON.stringify({ event: "lola", data: { day, device, me: isMe } }), keepalive: true
+  }).catch(() => {});
 })();
 
 show(Math.min(Math.max(today, 0), TOTAL), false);
