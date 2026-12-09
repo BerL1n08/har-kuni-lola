@@ -198,7 +198,8 @@
 const CONFIG = {
   name: "Kamola",
   from: "Abdulla",
-  start: "2026-12-09"   // 1-lola ochiladigan kun (YYYY-OY-KUN)
+  start: "2026-12-09",  // 1-lola ochiladigan kun (YYYY-OY-KUN)
+  notifyUrl: "https://tsvlbabauuomhfypkpzw.supabase.co/functions/v1/kamola-notify"
 };
 const DAYS = [
   "Birinchi lola — sizga 🌷 Bugungi kuningiz ham xuddi shu lola kabi yorug‘ va iliq o‘tsin.",
@@ -352,6 +353,18 @@ function tick() {
   next.hidden = false;
   next.innerHTML = (today < 1 ? "Birinchi lolagacha" : "Keyingi lola ertaga ochiladi ·") + ` <b>${h}:${m}:${ss}</b> qoldi`;
 }
+
+/* --- Abdullaga xabar: sahifa ochilganda, kuniga bir marta --- */
+(function notifyOpen() {
+  if (!CONFIG.notifyUrl || isLocal) return;           // kompyuterda sinaganda yubormaydi
+  const day = Math.max(0, Math.min(TOTAL, today));
+  const key = "lola-xabar-" + localMidnight(new Date()).toDateString();
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  fetch(CONFIG.notifyUrl, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ event: "lola", data: { day } }), keepalive: true
+  }).then(r => { if (r.ok) try { localStorage.setItem(key, "1"); } catch (e) {} }).catch(() => {});
+})();
 
 show(Math.min(Math.max(today, 0), TOTAL), false);
 tick(); setInterval(tick, 1000);
