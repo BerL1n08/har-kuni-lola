@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF6DA">
-<title>Kamola uchun lolalar 🌷</title>
-<meta property="og:title" content="Har kuni bitta lola 🌷">
+<title>Kamola uchun lolalar 💛</title>
+<meta property="og:title" content="Har kuni bitta lola 💛">
 <meta property="og:description" content="Kamola uchun — har kuni yangi lola ochiladi">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 96V58' stroke='%235E9E45' stroke-width='7' stroke-linecap='round'/><path d='M50 64C28 62 20 40 25 18C34 28 42 24 50 8C58 24 66 28 75 18C80 40 72 62 50 64Z' fill='%23FFC21A'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -68,21 +68,29 @@
   @keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 
   .daylabel { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B08A3E; }
-  .bloom-wrap { margin: 4px auto 0; width: 150px; height: 180px; animation: wind 3.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .bloom-wrap { margin: 4px auto 0; width: 170px; height: 255px; animation: wind 4.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
   #bloom { width: 100%; height: 100%; overflow: visible; }
-  #bloom .pl, #bloom .pr, #bloom .heart { transform-box: view-box; transition: transform 1.6s cubic-bezier(.3, 1.2, .5, 1), opacity 1.6s; }
-  #bloom .glow { transition: opacity 1.6s; }
-  #bloom .pl { transform-origin: 60px 96px; transform: rotate(calc(6deg - var(--p, 0) * 42deg)); }
-  #bloom .pr { transform-origin: 60px 96px; transform: rotate(calc(-6deg + var(--p, 0) * 42deg)); }
-  #bloom .heart { transform-origin: 60px 70px; opacity: var(--p, 0); transform: scale(calc(.5 + var(--p, 0) * .6)); }
-  #bloom .glow { opacity: calc(var(--p, 0) * .95); }
+  /* Gul sekin ochiladi: ~6 soniya, gulbarglar navbat bilan */
+  #bloom g { transform-box: view-box; transform-origin: 100px 181px; transition: transform 6s cubic-bezier(.35, .05, .25, 1); }
+  /* lola kosacha shaklida ochiladi (nilufardek yoyilib ketmaydi) */
+  #bloom .ib-l { transform: rotate(calc(-5deg - var(--p, 0) * 15deg)); }
+  #bloom .ib-r { transform: rotate(calc(5deg + var(--p, 0) * 15deg)); }
+  #bloom .ib-c { transform: scale(calc(1 + var(--p, 0) * .04), calc(1 - var(--p, 0) * .03)); }
+  #bloom .ob-l { transform: rotate(calc(-7deg - var(--p, 0) * 22deg)); transition-delay: .3s; }
+  #bloom .ob-r { transform: rotate(calc(7deg + var(--p, 0) * 22deg)); transition-delay: .3s; }
+  #bloom .ob-c { transform: scale(calc(1 + var(--p, 0) * .06), calc(1 - var(--p, 0) * .2)); transition-delay: .6s; }
+  #bloom .st { opacity: var(--p, 0); transform-origin: 100px 176px; transform: scale(calc(.6 + var(--p, 0) * .4)); transition: opacity 2.5s ease 3.5s, transform 2.5s ease 3.5s; }
+  #bloom .glow { opacity: calc(var(--p, 0) * .9); transition: opacity 5s ease 1s; }
+  #bloom.reset g, #bloom.reset .glow { transition: none !important; }
 
   .title { margin: 6px 0 0; font: italic 700 30px/1.1 "Cormorant Garamond", serif; color: #6B4706; }
   .msg {
     margin: 12px auto 0; max-width: 330px; min-height: 3em;
-    font-size: 17px; line-height: 1.55; color: var(--ink);
+    font: italic 600 23px/1.42 "Cormorant Garamond", Georgia, serif;
+    color: #6A4A12; letter-spacing: .005em;
   }
   .msg span { opacity: 0; transition: opacity .5s; }
+  .msg .mini { display: inline-block; width: .85em; height: 1.5em; vertical-align: -.32em; overflow: visible; margin: 0 .18em; }
   .msg span.on { opacity: 1; }
   .sign { margin-top: 10px; font: 700 24px "Dancing Script", cursive; color: #B56A00; opacity: 0; transition: opacity .8s .2s; }
   .sign.on { opacity: 1; }
@@ -101,7 +109,7 @@
   #vase .stem-t.sel use { filter: drop-shadow(0 0 6px rgba(255, 190, 30, .9)); }
   #vase .stem-t.grow { animation: grow 1.2s cubic-bezier(.3, 1.3, .5, 1) both; }
   @keyframes grow { from { opacity: 0; transform: translateY(40px) scale(.6); } to { opacity: 1; transform: none; } }
-  .pills { display: flex; justify-content: center; gap: 5px; margin-top: 12px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 5px; margin: 12px auto 0; max-width: 296px; }
   .pill {
     -webkit-appearance: none; appearance: none; flex: 0 1 38px; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 50%;
     border: 1.5px solid var(--line); background: #fff; color: var(--ink);
@@ -136,13 +144,69 @@
     <linearGradient id="gVase" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".7"/>
     </linearGradient>
-    <symbol id="tulip" viewBox="0 0 60 140">
-      <path d="M30 58 C31 90 29 112 30 140" stroke="#6FA35A" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M30 122 C12 110 8 90 14 74 C20 92 26 104 30 112 Z" fill="#8DBF73"/>
-      <path d="M30 132 C48 120 54 100 48 86 C42 102 36 114 30 124 Z" fill="#7AAE63"/>
-      <path d="M30 6 C42 12 47 34 43 56 C38 63 22 63 17 56 C13 34 18 12 30 6 Z" fill="url(#gCenter)"/>
-      <path d="M14 20 C22 25 30 40 30 62 C20 62 12 56 10 46 C8 36 10 26 14 20 Z" fill="url(#gSide)"/>
-      <path d="M46 20 C38 25 30 40 30 62 C40 62 48 56 50 46 C52 36 50 26 46 20 Z" fill="url(#gSide)"/>
+    <!-- Haqiqiyroq lola: 3 ta tashqi + 3 ta ichki gulbarg, tomirlar, changchilar -->
+    <linearGradient id="tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E7A41A"/><stop offset=".3" stop-color="#FABD1E"/><stop offset=".7" stop-color="#FFD94F"/><stop offset="1" stop-color="#FFF0A8"/>
+    </linearGradient>
+    <linearGradient id="tInner" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D99512"/><stop offset=".4" stop-color="#F2B21A"/><stop offset="1" stop-color="#FFDF6A"/>
+    </linearGradient>
+    <linearGradient id="tShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A86A00" stop-opacity=".12"/><stop offset=".3" stop-color="#A86A00" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#A86A00" stop-opacity="0"/><stop offset="1" stop-color="#A86A00" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D7A2C"/><stop offset=".5" stop-color="#78AF59"/><stop offset="1" stop-color="#447F33"/>
+    </linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A2C986"/><stop offset="1" stop-color="#477F35"/>
+    </linearGradient>
+    <path id="pOuter" d="M100 182 C64 176 52 128 63 94 C71 70 89 58 100 48 C111 58 129 70 137 94 C148 128 136 176 100 182 Z"/>
+    <path id="pInner" d="M100 180 C72 172 64 124 74 92 C82 70 94 60 100 54 C106 60 118 70 126 92 C136 124 128 172 100 180 Z"/>
+    <g id="tepalOuter">
+      <use href="#pOuter" fill="url(#tOuter)" stroke="#E0A520" stroke-opacity=".35"/>
+      <use href="#pOuter" fill="url(#tShade)"/>
+      <path d="M100 178 C99 140 99 100 100 52 M100 176 C90 146 82 118 74 92 M100 176 C110 146 118 118 126 92 M100 176 C94 150 89 126 87 100 M100 176 C106 150 111 126 113 100" fill="none" stroke="#C98A10" stroke-opacity=".13" stroke-width="1"/>
+      <ellipse cx="88" cy="114" rx="8" ry="30" fill="#fff" opacity=".22" transform="rotate(-8 88 114)"/>
+    </g>
+    <g id="tepalInner">
+      <use href="#pInner" fill="url(#tInner)" stroke="#D69C1C" stroke-opacity=".3"/>
+      <use href="#pInner" fill="url(#tShade)"/>
+      <path d="M100 176 C99 140 99 100 100 60 M100 174 C92 146 86 120 80 96 M100 174 C108 146 114 120 120 96" fill="none" stroke="#B57A10" stroke-opacity=".12" stroke-width="1"/>
+    </g>
+    <g id="stemOnly">
+      <path d="M97 180 C95 220 96 262 98 300 L104 300 C102 262 103 220 105 180 Z" fill="url(#gStem)"/>
+    </g>
+    <g id="leaves">
+      <path d="M99 266 C68 244 50 204 48 150 C62 192 80 228 101 246 Z" fill="url(#gLeaf)"/>
+      <path d="M99 262 C76 240 60 206 52 164" fill="none" stroke="#CBE5B2" stroke-opacity=".55" stroke-width="1.2"/>
+      <path d="M103 278 C136 254 156 212 156 156 C146 198 126 234 103 258 Z" fill="url(#gLeaf)"/>
+      <path d="M103 274 C128 252 146 216 153 170" fill="none" stroke="#CBE5B2" stroke-opacity=".55" stroke-width="1.2"/>
+    </g>
+    <g id="stamens">
+      <g stroke="#6B5A33" stroke-width="1.4" stroke-linecap="round">
+        <path d="M100 172 L86 150 M100 172 L91 143 M100 172 L109 143 M100 172 L114 150 M100 172 L90 158 M100 172 L110 158"/>
+      </g>
+      <path d="M100 176 L100 142" stroke="#94B860" stroke-width="5" stroke-linecap="round"/>
+      <path d="M93 140 C96 134 104 134 107 140 C104 144 96 144 93 140 Z" fill="#C2D576"/>
+      <g fill="#33251A">
+        <ellipse cx="86" cy="147" rx="2.6" ry="6" transform="rotate(-25 86 147)"/>
+        <ellipse cx="91" cy="140" rx="2.6" ry="6" transform="rotate(-12 91 140)"/>
+        <ellipse cx="109" cy="140" rx="2.6" ry="6" transform="rotate(12 109 140)"/>
+        <ellipse cx="114" cy="147" rx="2.6" ry="6" transform="rotate(25 114 147)"/>
+        <ellipse cx="90" cy="155" rx="2.4" ry="5.5" transform="rotate(-20 90 155)"/>
+        <ellipse cx="110" cy="155" rx="2.4" ry="5.5" transform="rotate(20 110 155)"/>
+      </g>
+    </g>
+    <!-- Guldastadagi lola (yarim ochiq, bargsiz) -->
+    <symbol id="tulip" viewBox="0 0 200 300">
+      <use href="#stemOnly"/>
+      <use href="#tepalInner" transform="rotate(-20 100 180)"/>
+      <use href="#tepalInner" transform="rotate(20 100 180)"/>
+      <use href="#tepalInner"/>
+      <use href="#tepalOuter" transform="rotate(-15 100 182)"/>
+      <use href="#tepalOuter" transform="rotate(15 100 182)"/>
+      <use href="#tepalOuter" transform="translate(100 182) scale(1 .9) translate(-100 -182)"/>
     </symbol>
     <symbol id="petal" viewBox="0 0 20 28"><path d="M10 1 C17 6 19 16 15 24 C13 27 7 27 5 24 C1 16 3 6 10 1 Z"/></symbol>
   </defs>
@@ -160,15 +224,17 @@
   <section class="card enter" id="today" aria-live="polite">
     <div class="daylabel" id="dayLabel"></div>
     <div class="bloom-wrap">
-      <svg id="bloom" viewBox="0 0 120 150" aria-hidden="true">
-        <circle class="glow" cx="60" cy="62" r="56" fill="url(#gGlow)"/>
-        <path d="M60 95 C61 115 59 132 60 150" stroke="#6FA35A" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M60 140 C36 128 30 106 38 90 C44 110 52 122 60 130 Z" fill="#8DBF73"/>
-        <path d="M60 148 C84 136 90 114 82 98 C76 118 68 130 60 138 Z" fill="#7AAE63"/>
-        <path d="M60 20 C78 28 84 62 78 92 C72 100 48 100 42 92 C36 62 42 28 60 20 Z" fill="url(#gCenter)"/>
-        <path class="heart" d="M60 80 C49 72 48 61 55 60 C58 60 60 62 60 65 C60 62 62 60 65 60 C72 61 71 72 60 80 Z" fill="#E7889D"/>
-        <path class="pl" d="M38 32 C50 38 60 58 60 96 C46 96 36 88 33 74 C30 58 32 42 38 32 Z" fill="url(#gSide)"/>
-        <path class="pr" d="M82 32 C70 38 60 58 60 96 C74 96 84 88 87 74 C90 58 88 42 82 32 Z" fill="url(#gSide)"/>
+      <svg id="bloom" viewBox="0 0 200 300" aria-hidden="true">
+        <circle class="glow" cx="100" cy="122" r="96" fill="url(#gGlow)"/>
+        <use href="#stemOnly"/>
+        <use href="#leaves"/>
+        <g class="ib-l"><use href="#tepalInner"/></g>
+        <g class="ib-r"><use href="#tepalInner"/></g>
+        <g class="ib-c"><use href="#tepalInner"/></g>
+        <g class="st"><use href="#stamens"/></g>
+        <g class="ob-l"><use href="#tepalOuter"/></g>
+        <g class="ob-r"><use href="#tepalOuter"/></g>
+        <g class="ob-c"><use href="#tepalOuter"/></g>
       </svg>
     </div>
     <h1 class="title" id="title"></h1>
@@ -208,7 +274,13 @@ const DAYS = [
   "Bugungi iltimosim: o‘zingizga bir piyola issiq choy damlang va bir oz hech narsani o‘ylamay dam oling. Siz bunga arziysiz 🍵",
   "Qaysi koreys serialida o‘sha lolalar chiqqanini hali aytmadingiz-a 😄 Men hali ham kutyapman.",
   "Shoshilmaymiz. Har kuni bir-birimizni bir oz ko‘proq taniymiz — menga aynan shunisi yoqyapti.",
-  "Yettinchi lola — guldasta to‘ldi 💛 Yetti kun, yetti lola va bitta Kamola. Shu kunlarda men bilan gaplashganingiz uchun rahmat."
+  "Bir haftadan beri har kuni siz uchun bitta lola ochilyapti. Guldastangiz yarmidan oshdi 🌷",
+  "Bugun sizdan bitta savolim bor: bolaligingizda kim bo‘lishni orzu qilgansiz? Javobingizni bilgim kelyapti 🙂",
+  "Ba’zan eng oddiy narsalar ham kunni chiroyli qiladi. Bugun sizni tabassum qildiradigan bir narsa albatta bo‘lsin ☀️",
+  "O‘n kun! Bilasizmi, lolalar shoshilmay, sekin ochiladi. Menimcha, eng chiroyli narsalar ham aynan shunday bo‘ladi.",
+  "Bugun o‘zingizni bir oz erkalang: sevimli qo‘shig‘ingizni qo‘ying yoki o‘sha koreys serialidan bir qism ko‘ring 🎬",
+  "Ertaga guldasta to‘ladi. Shu kunlarda siz bilan gaplashish men uchun juda qadrli bo‘ldi.",
+  "O‘n uchinchi lola — guldasta to‘ldi 💛 O‘n uch kun, o‘n uch lola va bitta Kamola. Men bilan gaplashganingiz uchun rahmat."
 ];
 /* ======================== */
 
@@ -264,21 +336,24 @@ function burst(x, y, n = 26) {
 }
 
 /* --- vase --- */
-const SLOTS = [ // [burchak, qo'shimcha poya uzunligi] — 1..7-kun tartibida
-  [0, 70], [-14, 52], [14, 52], [-28, 34], [28, 34], [-40, 16], [40, 16]
+// [burchak, qo'shimcha poya uzunligi] — haqiqiy guldastadek: orqada baland, oldinda past lolalar
+const SLOTS = [
+  [0, 96], [-12, 84], [12, 84], [-24, 64], [24, 64],    // orqa qator
+  [-6, 56], [6, 56], [-34, 40], [34, 40],                // o'rta qator
+  [-17, 28], [17, 28], [-44, 16], [44, 16]               // old qator
 ];
 function drawVase(sel, growDay) {
   const g = $("#stems"); g.innerHTML = "";
-  // orqadagilar avval chizilsin: chetdagilar (katta indeks) birinchi
-  const order = [...Array(opened).keys()].sort((a, b) => b - a);
+  // orqadagilar (uzun poyali) avval chizilsin, oldingilar ustida tursin
+  const order = [...Array(opened).keys()].sort((a, b) => SLOTS[b][1] - SLOTS[a][1]);
   for (const i of order) {
     const [ang, ext] = SLOTS[i], base = 262, top = base - ext;
     const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
     el.setAttribute("transform", `rotate(${ang} 150 ${base})`);
     el.innerHTML = `<g class="stem-t${i + 1 === sel ? " sel" : ""}${i + 1 === growDay ? " grow" : ""}" data-day="${i + 1}" style="transform-origin:150px ${base}px">
         <line x1="150" y1="${base}" x2="150" y2="${top}" stroke="#6FA35A" stroke-width="3" stroke-linecap="round"/>
-        <use href="#tulip" x="125" y="${top - 116.7}" width="50" height="116.7"/>
-        <rect x="125" y="${top - 116.7}" width="50" height="${116.7 + ext}" fill="transparent"/>
+        <use href="#tulip" x="120" y="${top - 90}" width="60" height="90"/>
+        <rect x="126" y="${top - 82}" width="48" height="${82 + ext}" fill="transparent"/>
       </g>`;
     g.appendChild(el);
   }
@@ -313,7 +388,9 @@ function show(n, scroll) {
   card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
   clearTimeout(typeTimer);
   sign.classList.remove("on");
-  bloom.style.setProperty("--p", 0);
+  // gulni yopiq holatga darhol qaytarib, keyin sekin ochamiz
+  bloom.classList.add("reset"); bloom.style.setProperty("--p", 0);
+  void bloom.getBoundingClientRect(); bloom.classList.remove("reset");
 
   if (n < 1) { // hali boshlanmagan
     $("#dayLabel").textContent = "Tez orada";
@@ -324,18 +401,20 @@ function show(n, scroll) {
     $("#dayLabel").textContent = n + "-kun · " + fmt(dateOf(n));
     $("#title").textContent = n === TOTAL ? "Guldasta to‘ldi" : n + "-lola";
     const words = DAYS[n - 1].split(" ");
-    msg.innerHTML = words.map(w => `<span>${w.replace(/</g, "&lt;")}</span>`).join(" ");
+    // 🌷 emojisi telefonda pushti chiqadi — o'rniga o'zimizning sariq lolamiz
+    const MINI = '<svg class="mini" viewBox="48 40 104 190" role="img" aria-label="sariq lola"><use href="#tulip" width="200" height="300"/></svg>';
+    msg.innerHTML = words.map(w => `<span>${w.replace(/</g, "&lt;").replace(/🌷/g, MINI)}</span>`).join(" ");
     const spans = [...msg.children];
     requestAnimationFrame(() => requestAnimationFrame(() => bloom.style.setProperty("--p", 1)));
     let i = 0;
     const step = () => {
-      if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 70); }
+      if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 130); }
       else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); }
     };
-    typeTimer = setTimeout(step, reduceMotion ? 0 : 700);
+    typeTimer = setTimeout(step, reduceMotion ? 0 : 3200);   // gul yarim ochilganda matn boshlanadi
     if (n === TOTAL && !reduceMotion) setTimeout(() => {
       const r = bloom.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 40);
-    }, 900);
+    }, 6300);
   }
   drawPills(n);
   drawVase(n, scroll ? 0 : n);
@@ -397,7 +476,7 @@ try {
   const device = await deviceInfo();
   fetch(CONFIG.notifyUrl, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ event: "lola", data: { day, device, me: isMe } }), keepalive: true
+    body: JSON.stringify({ event: "lola", data: { day, total: TOTAL, device, me: isMe } }), keepalive: true
   }).catch(() => {});
 })();
 
