@@ -295,15 +295,35 @@ const DAYS = [
   "Siz bilan yozishish kunimning eng yoqimli qismiga aylanib qolyapti. Bunga sekin-asta o‘rganib qolyapman 🙂",
   "Bilasizmi, sariq lola quyoshni eslatadi. Bugun havo qanday bo‘lmasin, kayfiyatingiz quyoshli bo‘lsin ☀️",
   "Bugungi iltimosim: o‘zingizga bir piyola issiq choy damlang va bir oz hech narsani o‘ylamay dam oling. Siz bunga arziysiz 🍵",
-  "Qaysi koreys serialida o‘sha lolalar chiqqanini hali aytmadingiz-a 😄 Men hali ham kutyapman.",
+  "Sizning kichik gaplaringizni ham eslab qolyapman. Chunki ular men uchun kichik emas 🙂",
   "Shoshilmaymiz. Har kuni bir-birimizni bir oz ko‘proq taniymiz — menga aynan shunisi yoqyapti.",
-  "Bir haftadan beri har kuni siz uchun bitta lola ochilyapti. Guldastangiz yarmidan oshdi 🌷",
+  "Lolalar sovuqqa chidamli gul ekan: qish o‘tishini sabr bilan kutib, bahorda birinchi bo‘lib ochiladi. Sizda ham shunday kuch bor deb o‘ylayman 🌷",
   "Bugun sizdan bitta savolim bor: bolaligingizda kim bo‘lishni orzu qilgansiz? Javobingizni bilgim kelyapti 🙂",
   "Ba’zan eng oddiy narsalar ham kunni chiroyli qiladi. Bugun sizni tabassum qildiradigan bir narsa albatta bo‘lsin ☀️",
   "O‘n kun! Bilasizmi, lolalar shoshilmay, sekin ochiladi. Menimcha, eng chiroyli narsalar ham aynan shunday bo‘ladi.",
   "Bugun o‘zingizni bir oz erkalang: sevimli qo‘shig‘ingizni qo‘ying yoki o‘sha koreys serialidan bir qism ko‘ring 🎬",
-  "Ertaga guldasta to‘ladi. Shu kunlarda siz bilan gaplashish men uchun juda qadrli bo‘ldi.",
-  "O‘n uchinchi lola — guldasta to‘ldi 💛 O‘n uch kun, o‘n uch lola va bitta Kamola. Men bilan gaplashganingiz uchun rahmat."
+  "Kun qanchalik band bo‘lmasin, kechqurun “bugun yaxshi kun bo‘ldi” deya olsangiz — shu yetarli. Bugun aynan shunday kun bo‘lsin.",
+  "O‘n uchinchi lola. Avval o‘n uch kun deb rejalagandim, lekin… lolalar tugashini xohlamadim 🙂 Davomi bor.",
+  "Hozir yilning eng uzun kechalari. Uzun kechalar issiq choy va yaxshi suhbat uchun yaratilgan 🍵",
+  "Sizda bitta chiroyli fazilat bor: suhbatni doim samimiy qilasiz. Bu juda kam uchraydi.",
+  "Bugungi savol: qayerga sayohat qilishni eng ko‘p orzu qilasiz? ✈️",
+  "Qish sovuq bo‘lsa ham, yaxshi so‘z odamni isitadi. Bugun sizga eng iliq so‘zlarni tilayman ❄️💛",
+  "Birinchi lola ochilgan kun esingizdami? O‘shandan beri o‘n sakkiz kun o‘tibdi. Vaqt siz bilan tez o‘tar ekan.",
+  "Bugun o‘zingizga e’tibor bering: yaxshi uxlang, mazali ovqatlaning, ko‘p kuling. Bu mening iltimosim 🙂",
+  "Yigirma lola! Hammasi haqiqiy bo‘lganida, xonangiz quyoshdek sariq bo‘lib ketardi 🌷",
+  "Bugungi savol: sizni nima eng ko‘p xursand qiladi? Kichik narsa bo‘lsa ham ayting 🙂",
+  "Yil tugashiga oz qoldi. Bu yilning eng yoqimli lahzalaridan biri — siz bilan tanishganim.",
+  "Yangi yil arafasi 🎄 Bugun kechqurun qanday tilak qilsangiz, albatta amalga oshsin. Men ham bitta tilak qilaman 🙂",
+  "Yangi yilingiz muborak, Kamola! ✨ 2027-yil sizga sog‘lik, xotirjamlik va ko‘p-ko‘p quvonch olib kelsin 💛",
+  "Yangi yilda ham lolalar ochilishda davom etyapti. Ular sizni har kuni kutib turadi 🌷",
+  "Bugungi savol: bu yil o‘zingiz uchun qanday maqsad qo‘ydingiz? Men sizni qo‘llab-quvvatlayman.",
+  "Ba’zan odamga eng kerakli narsa — uni tinglaydigan kimdir. Xohlagan paytingiz yozing, men doim tinglayman.",
+  "Siz haqingizda yana bir narsani payqadim: oddiy gaplaringiz ham negadir kayfiyatimni ko‘tarib yuboradi 🙂",
+  "Bugun bir daqiqa deraza oldida to‘xtab, osmonga qarang. Qayerda bo‘lsangiz ham, o‘sha osmon ostida yaxshi tilaklar sizni kutyapti ☁️",
+  "O‘ttiz lola — roppa-rosa bir oy 🌷 Shu bir oyda siz bilan gaplashish kunlarimning eng yoqimli odatiga aylandi.",
+  "Bugungi tilagim oddiy: ertangi kuningiz bugungidan ham yaxshiroq bo‘lsin. Undan keyingisi ham 🙂",
+  "Ertaga oxirgi lola. Lekin bilib qo‘ying: lolalar tugaydi, yaxshi so‘zlar esa tugamaydi 💛",
+  "O‘ttiz uchinchi lola — guldasta to‘ldi 💛 O‘ttiz uch kun, o‘ttiz uch lola va bitta Kamola. Shu kunlarni men bilan birga o‘tkazganingiz uchun rahmat."
 ];
 /* ======================== */
 
@@ -359,12 +379,12 @@ function burst(x, y, n = 26) {
 }
 
 /* --- vase --- */
-// [burchak, qo'shimcha poya uzunligi] — haqiqiy guldastadek: orqada baland, oldinda past lolalar
-const SLOTS = [
-  [0, 96], [-12, 84], [12, 84], [-24, 64], [24, 64],    // orqa qator
-  [-6, 56], [6, 56], [-34, 40], [34, 40],                // o'rta qator
-  [-17, 28], [17, 28], [-44, 16], [44, 16]               // old qator
-];
+// Guldasta qatorlari: [qo'shimcha poya uzunligi, burchaklar]. Orqada baland, oldinda past lolalar.
+// Lolalar markazdan chetga qarab, chap-o'ng navbat bilan qo'shiladi — har kuni guldasta muvozanatli turadi.
+const ROWS = [[138, [0, 10, 20]], [114, [5, 15, 25.5]], [90, [0, 10, 20, 31]], [66, [5, 15, 26, 37]], [42, [0, 12, 24, 36]]];
+const SLOTS = ROWS.flatMap(([ext, angs], r) => angs.flatMap(a => a ? [[-a, ext, r], [a, ext, r]] : [[0, ext, r]]))
+  .sort((p, q) => (Math.abs(p[0]) + p[2] * 6) - (Math.abs(q[0]) + q[2] * 6) || p[0] - q[0])
+  .slice(0, TOTAL);
 function drawVase(sel, growDay) {
   const g = $("#stems"); g.innerHTML = "";
   // orqadagilar (uzun poyali) avval chizilsin, oldingilar ustida tursin
@@ -372,17 +392,17 @@ function drawVase(sel, growDay) {
   for (const i of order) {
     const [ang, ext] = SLOTS[i], base = 262, top = base - ext;
     // barg: vaza ichidan chiqib turadi, chap-o'ng navbat bilan; uzunligi biroz har xil
-    const s = (ang < 0 || (ang === 0 && i % 2)) ? -1 : 1, L = 1 + (i % 3) * .12;
+    const k = Math.floor(i / 3), s = k % 2 ? 1 : -1, L = 1 + (k % 3) * .12;
     const x = (d) => 150 + s * d * L, y = (d) => 236 - d * L;
-    const leaf = `<path d="M150 236 C${x(18)} ${y(14)} ${x(25)} ${y(36)} ${x(21)} ${y(60)} C${x(12)} ${y(40)} ${x(6)} ${y(22)} 150 228 Z" fill="url(#gLeaf)"/>
+    const leaf = i % 3 ? "" : `<path d="M150 236 C${x(18)} ${y(14)} ${x(25)} ${y(36)} ${x(21)} ${y(60)} C${x(12)} ${y(40)} ${x(6)} ${y(22)} 150 228 Z" fill="url(#gLeaf)"/>
         <path d="M150 233 C${x(14)} ${y(20)} ${x(18)} ${y(38)} ${x(19)} ${y(54)}" fill="none" stroke="#CBE5B2" stroke-opacity=".5" stroke-width="1"/>`;
     const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
     el.setAttribute("transform", `rotate(${ang} 150 ${base})`);
     el.innerHTML = `<g class="stem-t${i + 1 === sel ? " sel" : ""}${i + 1 === growDay ? " grow" : ""}" data-day="${i + 1}" style="transform-origin:150px ${base}px">
         <line x1="150" y1="${base}" x2="150" y2="${top}" stroke="#6FA35A" stroke-width="3" stroke-linecap="round"/>
         ${leaf}
-        <use href="#tulip" x="120" y="${top - 90}" width="60" height="90"/>
-        <rect x="126" y="${top - 82}" width="48" height="${82 + ext}" fill="transparent"/>
+        <use href="#tulip" x="124" y="${top - 78}" width="52" height="78"/>
+        <rect x="130" y="${top - 70}" width="40" height="${70 + ext}" fill="transparent"/>
       </g>`;
     g.appendChild(el);
   }
