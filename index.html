@@ -17,7 +17,7 @@
     --ink: #4A3410;
     --ink-soft: #7D6438;
     --line: #F1E0AF;
-    --card: rgba(255, 253, 247, 0.9);
+    --card: rgba(255, 253, 247, 0.95);   /* blur yo'q — Android telefonlarda yengil ishlaydi */
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -60,7 +60,6 @@
 
   .card {
     position: relative; background: var(--card);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border: 1px solid var(--line); border-radius: 30px; padding: 24px 20px 24px; text-align: center;
     box-shadow: 0 24px 50px -22px rgba(201, 131, 0, .45), inset 0 1px 0 #fff;
   }
@@ -125,6 +124,139 @@
 
   .fx { position: fixed; z-index: 40; pointer-events: none; left: 0; top: 0; }
 
+  /* --- ob-havo (Navoiy) --- */
+  .weather {
+    display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 999px;
+    background: #FFF6D6; border: 1px solid var(--line); color: #8A6420;
+    font-size: 13px; font-weight: 700; line-height: 1.35;
+  }
+
+  /* --- lola tunda uxlaydi --- */
+  .bloom-wrap { position: relative; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .night-sky {
+    position: absolute; inset: -14px -46px -8px; pointer-events: none; opacity: 0; transition: opacity 1.2s; border-radius: 40%;
+    background: radial-gradient(closest-side, rgba(74, 62, 140, .22), rgba(74, 62, 140, .1) 60%, transparent);
+  }
+  .night .night-sky { opacity: 1; }
+  .night-sky .moon { position: absolute; right: 26px; top: 0; width: 34px; height: 34px; }
+  .night-sky i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #F3C94A; animation: twinkle 2.6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+  #bloom .nglow { opacity: 0; transition: opacity 1.2s; }
+  .night #bloom .nglow { opacity: .8; animation: pulse 2.8s ease-in-out infinite alternate; }
+  @keyframes pulse { from { opacity: .5; } to { opacity: 1; } }
+  #bloom .dome { transform: none; opacity: 1; transition: transform 1.8s cubic-bezier(.4, 0, .2, 1), opacity 1.4s ease .3s; }
+  #bloom .dome.lift { transform: translateY(-150px); opacity: 0; }
+  #bloom .dome .spark circle { fill: #FFF4B5; animation: twinkle 2.2s ease-in-out infinite alternate; }
+  #bloom .dome .spark circle:nth-child(2n) { animation-delay: 1.1s; }
+  #bloom .dome .spark circle:nth-child(3n) { animation-delay: .5s; }
+  .sleep {
+    margin: 2px auto 0; display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: #F1EEFF; border: 1px solid #DCD5F7; color: #5B4F8F; font-size: 13.5px; font-weight: 700;
+  }
+
+  /* --- yashirin xabar --- */
+  .secret {
+    margin: 16px auto 0; max-width: 320px; padding: 14px 16px; border-radius: 18px;
+    background: linear-gradient(180deg, #FFF8DE, #FFEFC0); border: 1px dashed #E9C25A;
+    font: italic 600 19px/1.4 "Cormorant Garamond", Georgia, serif; color: #6A4A12;
+    animation: enter .6s cubic-bezier(.2, .9, .3, 1.15) both;
+  }
+  .secret b { display: block; font: 800 11px "Nunito", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B08A3E; font-style: normal; margin-bottom: 4px; }
+
+  /* --- kapalak --- */
+  .bfly { position: absolute; z-index: 2; pointer-events: auto; opacity: 0; }
+  .bfly.b1 { left: 50%; top: 36px; width: 42px; height: 30px; margin-left: -6px; }
+  .bfly.b2 { left: 20px; top: 150px; width: 34px; height: 24px; }
+  .bfly.b3 { left: 50%; top: 70px; width: 30px; height: 21px; margin-left: -15px; }
+  .bfly.b2 .w path:nth-child(odd) { fill: #FFE07A; }
+  .bfly.b3 .w path:nth-child(odd) { fill: #FFF0B0; } .bfly.b3 .w path:nth-child(even) { fill: #FFC94A; }
+  .bfly svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .bfly.in { opacity: 1; animation: flyin 4.2s cubic-bezier(.35, .1, .3, 1) both; }
+  .bfly.b2.in { animation-name: flyinL; animation-duration: 4.8s; }
+  .bfly.b3.in { animation: orbit 11s ease-in-out infinite; }
+  .bfly.out { animation: flyout 2.4s ease-in both; pointer-events: none; }
+  .bfly .w { transform-box: view-box; transform-origin: 30px 20px; animation: flap .22s ease-in-out infinite alternate; }
+  .bfly.rest .w { animation: flap 1.6s ease-in-out infinite alternate; }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+  @keyframes flyin {
+    0% { transform: translate(170px, -150px) rotate(10deg); opacity: 0; }
+    10% { opacity: 1; }
+    35% { transform: translate(90px, -60px) rotate(-8deg); }
+    60% { transform: translate(110px, 10px) rotate(12deg); }
+    82% { transform: translate(30px, -26px) rotate(-6deg); }
+    100% { transform: translate(0, 0) rotate(-12deg); }
+  }
+  @keyframes flyinL {
+    0% { transform: translate(-150px, -120px) rotate(-10deg); opacity: 0; }
+    12% { opacity: 1; }
+    45% { transform: translate(-40px, -150px) rotate(14deg); }
+    75% { transform: translate(-70px, -30px) rotate(-8deg); }
+    100% { transform: translate(0, 0) rotate(24deg); }
+  }
+  @keyframes orbit {
+    0% { transform: translate(140px, -120px); opacity: 0; }
+    8% { opacity: 1; }
+    25% { transform: translate(-80px, -40px) rotate(-12deg); }
+    45% { transform: translate(70px, -60px) rotate(10deg); }
+    65% { transform: translate(85px, 40px) rotate(-6deg); }
+    85% { transform: translate(-70px, 30px) rotate(12deg); }
+    100% { transform: translate(-80px, -40px) rotate(-12deg); opacity: 1; }
+  }
+  @keyframes flyout { from { opacity: 1; } to { transform: translate(-190px, -230px) rotate(-25deg); opacity: 0; } }
+
+  /* --- lolaga javob --- */
+  .reply-card h2 { margin: 0; font: italic 700 26px "Cormorant Garamond", serif; color: #6B4706; }
+  .reply-card p { margin: 4px 0 12px; font-size: 13.5px; color: var(--ink-soft); font-weight: 600; }
+  .reply-card textarea {
+    display: block; width: 100%; min-height: 96px; resize: vertical; padding: 12px 14px; border-radius: 18px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font: 600 16px/1.45 "Nunito", sans-serif; outline: none;
+  }
+  .reply-card textarea:focus { border-color: #F2B300; box-shadow: 0 0 0 3px rgba(245, 183, 10, .25); }
+  .reply-card .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .reply-card .left { font-size: 12px; color: #B49A68; font-weight: 700; }
+  .reply-card button {
+    -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; min-height: 46px; padding: 0 22px; border-radius: 999px;
+    background: linear-gradient(180deg, #FFD54A, #F4AF00); color: #4A3000; font: 800 15px "Nunito", sans-serif;
+    box-shadow: 0 10px 22px -10px rgba(200, 130, 0, .7); touch-action: manipulation;
+  }
+  .reply-card button:disabled { opacity: .55; cursor: default; }
+  .reply-card .done { margin-top: 10px; font-weight: 800; color: #8A5E00; }
+  /* ===== Tun rejimi (21:00–06:00) ===== */
+  body.nightmode { background-color: #1C1838; color: #F3E6C4; color-scheme: dark; }
+  .bg-night {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.5s ease;
+    background:
+      radial-gradient(420px 320px at 50% 18%, rgba(255, 200, 80, .14) 0%, transparent 70%),
+      radial-gradient(520px 420px at 100% 0%, rgba(140, 110, 220, .28) 0%, transparent 70%),
+      linear-gradient(180deg, #17142F 0%, #241E48 55%, #322752 100%);
+  }
+  .nightmode .bg-night { opacity: 1; }
+  /* kun ↔ tun almashganda ranglar sekin o'zgaradi */
+  body, .card, .badge, .daylabel, .title, .msg, .sign, .next, .count, .weather, .pill, .bouquet-card h2, .reply-card h2, .reply-card p, .reply-card textarea {
+    transition: background-color 2.5s ease, color 2.5s ease, border-color 2.5s ease, box-shadow 2.5s ease;
+  }
+  .nightmode .badge { background: rgba(255, 214, 120, .1); border-color: rgba(255, 214, 120, .25); color: #F2CF7A; }
+  .nightmode .card { background: rgba(38, 32, 74, .94); border-color: rgba(255, 214, 120, .16); box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06); }
+  .nightmode .daylabel { color: #D9BD78; }
+  .nightmode .title, .nightmode .bouquet-card h2, .nightmode .reply-card h2 { color: #FFDD85; }
+  .nightmode .msg { color: #F6E8C6; }
+  .nightmode .sign { color: #FFC94A; }
+  .nightmode .next { background: rgba(255, 210, 100, .1); color: #E6D4A6; }
+  .nightmode .next b { color: #FFD66B; }
+  .nightmode .count, .nightmode .reply-card p, .nightmode .reply-card .left { color: #CDB98C; }
+  .nightmode .weather { background: rgba(255, 255, 255, .07); border-color: rgba(255, 214, 120, .2); color: #EAD6A2; }
+  .nightmode .sleep { background: rgba(170, 150, 255, .14); border-color: rgba(200, 190, 255, .28); color: #DCD4FF; }
+  .nightmode .night-sky { background: none; }
+  .nightmode .secret { background: rgba(255, 210, 100, .1); border-color: rgba(255, 210, 100, .45); color: #F6E8C6; }
+  .nightmode .secret b { color: #D9BD78; }
+  .nightmode .pill:disabled { background: rgba(255, 255, 255, .05); border-color: rgba(255, 214, 120, .14); }
+  .nightmode .reply-card textarea { background: rgba(255, 255, 255, .07); border-color: rgba(255, 214, 120, .22); color: #F6E8C6; }
+  .nightmode .reply-card textarea::placeholder { color: #A99A78; }
+  .nightmode .reply-card .done { color: #FFD66B; }
+
+  @media (prefers-reduced-motion: reduce) { .bfly, .bfly .w, .night-sky i, #bloom .nglow, #bloom .dome .spark circle { animation: none !important; } }
+
   /* "Pastda guldasta bor" eslatmasi */
   .scroll-hint {
     position: fixed; left: 50%; bottom: calc(18px + var(--safe-b)); z-index: 20;
@@ -157,6 +289,11 @@
     </linearGradient>
     <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFE066"/><stop offset=".6" stop-color="#FFBE1A"/><stop offset="1" stop-color="#E89200"/>
+    </linearGradient>
+    <radialGradient id="gNight"><stop offset="0" stop-color="#FFD54A" stop-opacity=".95"/><stop offset=".55" stop-color="#FFE27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".1"/>
+      <stop offset=".75" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".38"/>
     </linearGradient>
     <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF4B8"/><stop offset="1" stop-color="#FFF4B8" stop-opacity="0"/></radialGradient>
     <linearGradient id="gVase" x1="0" y1="0" x2="1" y2="0">
@@ -231,6 +368,7 @@
 </svg>
 
 <div class="bg" aria-hidden="true"></div>
+<div class="bg-night" aria-hidden="true"></div>
 <div class="petals" id="petals" aria-hidden="true"></div>
 
 <main>
@@ -241,9 +379,31 @@
 
   <section class="card enter" id="today" aria-live="polite">
     <div class="daylabel" id="dayLabel"></div>
-    <div class="bloom-wrap">
+    <div class="weather" id="weather" hidden></div>
+    <div class="bloom-wrap" id="bloomWrap" role="button" tabindex="0" aria-label="Lola">
+      <div class="night-sky" aria-hidden="true">
+        <svg class="moon" viewBox="0 0 40 40"><path d="M27 4A17 17 0 1 0 36 30 14 14 0 0 1 27 4Z" fill="#F6CE57"/></svg>
+        <i style="left:18px;top:30px"></i><i style="left:58px;top:8px;animation-delay:.8s"></i>
+        <i style="left:96px;top:44px;animation-delay:1.5s"></i><i style="left:150px;top:62px;animation-delay:.4s"></i>
+        <i style="left:30px;top:84px;animation-delay:1.1s"></i>
+      </div>
+      <div id="bflies" aria-hidden="true"></div>
+      <template id="bflyTpl">
+        <svg viewBox="0 0 60 40">
+          <g class="w">
+            <path d="M30 20 C22 4 6 0 3 8 C0 16 14 20 30 21 Z" fill="#FFC21A"/>
+            <path d="M30 21 C16 22 6 30 10 36 C14 41 25 34 30 22 Z" fill="#F4A300"/>
+            <path d="M30 20 C38 4 54 0 57 8 C60 16 46 20 30 21 Z" fill="#FFC21A"/>
+            <path d="M30 21 C44 22 54 30 50 36 C46 41 35 34 30 22 Z" fill="#F4A300"/>
+            <circle cx="11" cy="9" r="2.2" fill="#fff" opacity=".7"/><circle cx="49" cy="9" r="2.2" fill="#fff" opacity=".7"/>
+          </g>
+          <ellipse cx="30" cy="22" rx="2" ry="9" fill="#5A3B12"/>
+          <path d="M29 13 C27 8 25 6 23 5 M31 13 C33 8 35 6 37 5" stroke="#5A3B12" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </svg>
+      </template>
       <svg id="bloom" viewBox="0 0 200 300" aria-hidden="true">
         <circle class="glow" cx="100" cy="122" r="96" fill="url(#gGlow)"/>
+        <circle class="nglow" cx="100" cy="128" r="98" fill="url(#gNight)"/>
         <use href="#stemOnly"/>
         <use href="#leaves"/>
         <g class="ib-l"><use href="#tepalInner"/></g>
@@ -253,11 +413,23 @@
         <g class="ob-l"><use href="#tepalOuter"/></g>
         <g class="ob-r"><use href="#tepalOuter"/></g>
         <g class="ob-c"><use href="#tepalOuter"/></g>
+        <!-- Tunda: lola shisha qalpoq ostida porlab turadi -->
+        <g class="dome" id="dome" style="display:none">
+          <g class="spark"><circle cx="58" cy="92" r="1.9"/><circle cx="142" cy="74" r="1.6"/><circle cx="134" cy="156" r="1.9"/><circle cx="62" cy="182" r="1.5"/><circle cx="100" cy="48" r="1.7"/><circle cx="156" cy="214" r="1.4"/><circle cx="46" cy="236" r="1.4"/></g>
+          <path d="M26 284 L26 100 C26 46 60 20 100 20 C140 20 174 46 174 100 L174 284 Z" fill="url(#gGlass)" stroke="#E6D29A" stroke-width="2"/>
+          <path d="M41 262 L41 104 C41 70 60 46 86 35" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M162 150 L162 232" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="13" r="8" fill="#F2D27A" stroke="#D2A844" stroke-width="1.5"/>
+          <rect x="14" y="281" width="172" height="13" rx="6.5" fill="#D1A656"/>
+          <rect x="22" y="292" width="156" height="8" rx="4" fill="#A97B34"/>
+        </g>
       </svg>
     </div>
+    <div class="sleep" id="sleep" hidden>Lola shisha ostida dam olyapti 🌙 Ochish uchun bosing</div>
     <h1 class="title" id="title"></h1>
     <p class="msg" id="msg"></p>
     <div class="sign" id="sign"></div>
+    <div class="secret" id="secret" hidden><b>Yashirin xabar</b><span id="secretText"></span></div>
     <div class="next" id="next" hidden></div>
   </section>
 
@@ -274,6 +446,20 @@
       <circle cx="150" cy="225" r="5" fill="#E7889D"/>
     </svg>
     <div class="pills" id="pills" role="group" aria-label="Kunlar"></div>
+  </section>
+
+  <section class="card reply-card" id="replyCard">
+    <h2>Lolaga javob 💌</h2>
+    <p>Yozganingiz to‘g‘ridan-to‘g‘ri Abdullaga boradi</p>
+    <form id="replyForm" novalidate>
+      <label for="replyText" style="position:absolute;left:-9999px">Javobingiz</label>
+      <textarea id="replyText" maxlength="500" placeholder="Bugungi lola haqida bir-ikki so‘z…"></textarea>
+      <div class="row">
+        <span class="left" id="replyLeft">500</span>
+        <button type="submit" id="replyBtn">Yuborish</button>
+      </div>
+      <div class="done" id="replyDone" hidden></div>
+    </form>
   </section>
 </main>
 
@@ -442,6 +628,94 @@ function drawPills(sel) {
   }
 }
 
+/* --- Kichik sehrlar --- */
+const params = new URLSearchParams(location.search);
+// Tunda (21:00–06:00) lola ham uxlaydi. Kompyuterda sinash: ?tun=1 yoki ?tun=0
+const hourNow = new Date().getHours();
+let asleep = (isLocal && params.has("tun")) ? params.get("tun") === "1" : (hourNow >= 21 || hourNow < 6);
+// Tun rejimi: kechasi butun sahifa qorong'i, yulduzli osmon rangida
+let nightMode = asleep;
+function applyTheme() {
+  document.body.classList.toggle("nightmode", nightMode);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", nightMode ? "#1C1838" : "#FFF6DA");
+}
+applyTheme();
+const SECRET = "Siz yashirin xabarni topdingiz 🙂 Demak, siz juda e’tiborlisiz. Bu sirni faqat siz bilasiz — menga yoqadigan yana bir jihatingiz ham shu 💛";
+let shownDay = 0, bflyTimer;
+
+function openBloom(p = 1) { const b = $("#bloom"); requestAnimationFrame(() => requestAnimationFrame(() => b.style.setProperty("--p", p))); }
+let domeTimer;
+function setSleep(on) {
+  $("#today").classList.toggle("night", on); $("#sleep").hidden = !on;
+  const d = $("#dome"); clearTimeout(domeTimer);
+  if (on) { d.classList.remove("lift"); d.style.display = ""; }
+  else if (d.style.display !== "none") { d.classList.add("lift"); domeTimer = setTimeout(() => { d.style.display = "none"; }, 2000); }
+}
+// Kapalaklar: har kuni 2–3 tasi keladi — biri gulga, biri bargga qo'nadi, uchinchisi atrofida aylanadi
+function hideButterfly() { clearTimeout(bflyTimer); $("#bflies").innerHTML = ""; }
+function butterflyIn(count) {
+  const box = $("#bflies"), tpl = $("#bflyTpl");
+  box.innerHTML = "";
+  ["b1", "b2", "b3"].slice(0, count).forEach((k, i) => {
+    const b = document.createElement("div");
+    b.className = "bfly " + k;
+    b.appendChild(tpl.content.cloneNode(true));
+    b.addEventListener("click", (e) => { e.stopPropagation(); b.className = "bfly out " + k; });
+    b.addEventListener("animationend", (e) => { if (e.animationName === "flyin" || e.animationName === "flyinL") b.classList.add("rest"); });
+    box.appendChild(b);
+    setTimeout(() => b.classList.add("in"), i * 900);
+  });
+}
+function planButterfly(n, delay) {
+  if (asleep || reduceMotion || n < 1) return;
+  bflyTimer = setTimeout(() => butterflyIn(n % 2 ? 3 : 2), delay);
+}
+function wake() {
+  asleep = false; setSleep(false);              // qalpoq sekin ko'tariladi
+  setTimeout(() => openBloom(1), 700);          // so'ng lola to'liq ochiladi
+  planButterfly(shownDay, 2600);
+}
+function post(event, data) {
+  if (!CONFIG.notifyUrl || isLocal) return Promise.resolve(isLocal);   // kompyuterda haqiqiy yuborilmaydi
+  return fetch(CONFIG.notifyUrl, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ event, data }), keepalive: true
+  }).then(r => r.ok).catch(() => false);
+}
+function revealSecret() {
+  const box = $("#secret");
+  if (!box.hidden) return;
+  $("#secretText").textContent = SECRET;
+  box.hidden = false;
+  box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  let first = true;
+  try { first = !localStorage.getItem("lola-sirr"); localStorage.setItem("lola-sirr", "1"); } catch (e) {}
+  if (first) deviceInfo().then(device => post("secret", { day: shownDay, device, me: isMe }));
+}
+
+// Soat 21:00 da tun tushadi: sahifa qorong'ilashadi, lola yarim yopilib, ustiga shisha qalpoq tushadi
+function enterNight() {
+  nightMode = true; applyTheme();
+  if (shownDay < 1) return;
+  asleep = true; hideButterfly(); $("#secret").hidden = true;
+  const d = $("#dome"); clearTimeout(domeTimer);
+  d.classList.add("lift"); d.style.display = ""; void d.getBoundingClientRect();
+  setSleep(true);            // qalpoq yuqoridan sekin tushadi
+  openBloom(.45);            // lola sekin yarim yopiladi
+}
+// Soat 06:00 da tong otadi: sahifa yorishadi, qalpoq ko'tariladi, lola ochiladi, kapalaklar keladi
+function enterDay() {
+  nightMode = false; applyTheme();
+  if (asleep && shownDay >= 1) wake(); else asleep = false;
+}
+function checkClock() {
+  if (isLocal && params.has("tun")) return;          // kompyuterda ?tun bilan sinalayotganda o'zgarmaydi
+  const h = new Date().getHours(), night = h >= 21 || h < 6;
+  if (night !== nightMode) night ? enterNight() : enterDay();
+}
+setInterval(checkClock, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkClock(); });
+
 /* --- main card --- */
 let typeTimer;
 function show(n, scroll) {
@@ -449,6 +723,8 @@ function show(n, scroll) {
   card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
   clearTimeout(typeTimer);
   sign.classList.remove("on");
+  $("#secret").hidden = true; hideButterfly();
+  shownDay = n;
   // gulni yopiq holatga darhol qaytarib, keyin sekin ochamiz
   bloom.classList.add("reset"); bloom.style.setProperty("--p", 0);
   void bloom.getBoundingClientRect(); bloom.classList.remove("reset");
@@ -466,14 +742,15 @@ function show(n, scroll) {
     const MINI = '<svg class="mini" viewBox="48 40 104 190" role="img" aria-label="sariq lola"><use href="#tulip" width="200" height="300"/></svg>';
     msg.innerHTML = words.map(w => `<span>${w.replace(/</g, "&lt;").replace(/🌷/g, MINI)}</span>`).join(" ");
     const spans = [...msg.children];
-    requestAnimationFrame(() => requestAnimationFrame(() => bloom.style.setProperty("--p", 1)));
+    if (asleep) { setSleep(true); openBloom(.45); } else openBloom();   // tunda yarim ochiq, shisha ostida porlaydi
+    planButterfly(n, 2000);   // 2 soniyadan keyin kapalaklar keladi
     let i = 0;
     const step = () => {
       if (i < spans.length) { spans[i++].classList.add("on"); typeTimer = setTimeout(step, reduceMotion ? 0 : 100); }
       else { sign.textContent = "— " + CONFIG.from; sign.classList.add("on"); setTimeout(offerHint, 900); }
     };
     typeTimer = setTimeout(step, reduceMotion ? 0 : 2000);   // 2-soniyadan matn boshlanadi
-    if (n === TOTAL && !reduceMotion) setTimeout(() => {
+    if (n === TOTAL && !reduceMotion && !asleep) setTimeout(() => {
       const r = bloom.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 40);
     }, 6300);
   }
@@ -554,6 +831,58 @@ hintBtn.addEventListener("click", () => {
   $("#bouquet").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 });
 setTimeout(offerHint, 12000);   // gap hali tugamagan bo'lsa ham, 12 soniyadan keyin eslatadi
+
+/* --- Lolani bosish: tunda uyg'otadi; tez-tez 3 marta bossa — yashirin xabar --- */
+let taps = [];
+const wrap = $("#bloomWrap");
+function onBloomTap(e) {
+  if (e.target.closest && e.target.closest(".bfly")) return;
+  if (shownDay < 1) return;
+  if (asleep) { wake(); taps = []; return; }
+  const t = Date.now(); taps = taps.filter(x => t - x < 1300); taps.push(t);
+  if (taps.length >= 3) { taps = []; revealSecret(); }
+}
+wrap.addEventListener("click", onBloomTap);
+wrap.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBloomTap(e); } });
+
+/* --- Ob-havo (open-meteo.com, kalitsiz): hafta davomida Navoiy, yakshanba kuni Romitan (uyida) --- */
+(async function weather() {
+  try {
+    const sunday = (isLocal && params.has("yakshanba")) ? true : new Date().getDay() === 0;
+    const place = sunday ? { name: "Romitanda", lat: 39.93, lon: 64.38 } : { name: "Navoiyda", lat: 40.10, lon: 65.38 };
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + place.lat + "&longitude=" + place.lon + "&current=temperature_2m,weather_code,is_day&timezone=Asia%2FTashkent", { signal: ctl.signal });
+    const c = (await r.json()).current; if (!c) return;
+    const t = Math.round(c.temperature_2m), w = c.weather_code;
+    let sky = "", tip = "";
+    if (w === 0) sky = c.is_day ? "ochiq osmon ☀️" : "osmon tiniq ✨";
+    else if (w <= 3) sky = "bulutli ⛅";
+    else if (w === 45 || w === 48) { sky = "tuman 🌫️"; tip = "ehtiyot bo‘ling"; }
+    else if ((w >= 71 && w <= 77) || w === 85 || w === 86) { sky = "qor yog‘yapti ❄️"; tip = "issiq kiyining 🧣"; }
+    else if (w >= 95) { sky = "momaqaldiroq ⛈️"; tip = "uyda bo‘lganingiz yaxshi"; }
+    else if (w >= 51) { sky = "yomg‘ir 🌧️"; tip = "soyabonni unutmang ☂️"; }
+    if (!tip && t <= 0) tip = "sovuq, issiq kiyining 🧣";
+    else if (!tip && t <= 8) tip = "issiqroq kiyining 🧣";
+    const el = $("#weather");
+    el.textContent = place.name + " hozir " + (t > 0 ? "+" : "") + t + "°" + (sky ? " · " + sky : "") + (tip ? " — " + tip : "");
+    el.hidden = false;
+  } catch (e) {}
+})();
+
+/* --- Lolaga javob: Abdullaning Telegramiga boradi --- */
+const rt = $("#replyText"), rb = $("#replyBtn"), rl = $("#replyLeft"), rd = $("#replyDone");
+rt.addEventListener("input", () => { rl.textContent = 500 - rt.value.length; rd.hidden = true; });
+$("#replyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = rt.value.trim();
+  if (!text) { rt.focus(); return; }
+  rb.disabled = true; rb.textContent = "Yuborilmoqda…";
+  const ok = await post("reply", { day: shownDay, text, device: await deviceInfo(), me: isMe });
+  rb.disabled = false; rb.textContent = "Yuborish";
+  if (ok) { rt.value = ""; rl.textContent = 500; rd.textContent = "Yuborildi 💛 Rahmat!"; }
+  else rd.textContent = "Yuborilmadi — internetni tekshirib, qayta urinib ko‘ring.";
+  rd.hidden = false;
+});
 
 show(Math.min(Math.max(today, 0), TOTAL), false);
 tick(); setInterval(tick, 1000);
