@@ -167,13 +167,13 @@
   .bfly { position: absolute; z-index: 2; pointer-events: auto; opacity: 0; }
   .bfly.b1 { left: 50%; top: 36px; width: 42px; height: 30px; margin-left: -6px; }
   .bfly.b2 { left: 20px; top: 150px; width: 34px; height: 24px; }
-  .bfly.b3 { left: 50%; top: 70px; width: 30px; height: 21px; margin-left: -15px; }
+  .bfly.b3 { left: 116px; top: 156px; width: 30px; height: 21px; }
   .bfly.b2 .w path:nth-child(odd) { fill: #FFE07A; }
   .bfly.b3 .w path:nth-child(odd) { fill: #FFF0B0; } .bfly.b3 .w path:nth-child(even) { fill: #FFC94A; }
   .bfly svg { width: 100%; height: 100%; overflow: visible; display: block; }
   .bfly.in { opacity: 1; animation: flyin 4.2s cubic-bezier(.35, .1, .3, 1) both; }
   .bfly.b2.in { animation-name: flyinL; animation-duration: 4.8s; }
-  .bfly.b3.in { animation: orbit 11s ease-in-out infinite; }
+  .bfly.b3.in { animation: orbit 7.5s ease-in-out both; }   /* lola atrofida bir aylanib, o'ng bargga qo'nadi */
   .bfly.out { animation: flyout 2.4s ease-in both; pointer-events: none; }
   .bfly .w { transform-box: view-box; transform-origin: 30px 20px; animation: flap .22s ease-in-out infinite alternate; }
   .bfly.rest .w { animation: flap 1.6s ease-in-out infinite alternate; }
@@ -194,13 +194,13 @@
     100% { transform: translate(0, 0) rotate(24deg); }
   }
   @keyframes orbit {
-    0% { transform: translate(140px, -120px); opacity: 0; }
+    0% { transform: translate(110px, -230px) rotate(10deg); opacity: 0; }
     8% { opacity: 1; }
-    25% { transform: translate(-80px, -40px) rotate(-12deg); }
-    45% { transform: translate(70px, -60px) rotate(10deg); }
-    65% { transform: translate(85px, 40px) rotate(-6deg); }
-    85% { transform: translate(-70px, 30px) rotate(12deg); }
-    100% { transform: translate(-80px, -40px) rotate(-12deg); opacity: 1; }
+    25% { transform: translate(-120px, -150px) rotate(-12deg); }
+    45% { transform: translate(-20px, -210px) rotate(10deg); }
+    65% { transform: translate(-130px, -70px) rotate(-8deg); }
+    85% { transform: translate(30px, -40px) rotate(12deg); }
+    100% { transform: translate(0, 0) rotate(-22deg); opacity: 1; }
   }
   @keyframes flyout { from { opacity: 1; } to { transform: translate(-190px, -230px) rotate(-25deg); opacity: 0; } }
 
@@ -661,7 +661,7 @@ function butterflyIn(count) {
     b.className = "bfly " + k;
     b.appendChild(tpl.content.cloneNode(true));
     b.addEventListener("click", (e) => { e.stopPropagation(); b.className = "bfly out " + k; });
-    b.addEventListener("animationend", (e) => { if (e.animationName === "flyin" || e.animationName === "flyinL") b.classList.add("rest"); });
+    b.addEventListener("animationend", (e) => { if (e.animationName === "flyin" || e.animationName === "flyinL" || e.animationName === "orbit") b.classList.add("rest"); });
     box.appendChild(b);
     setTimeout(() => b.classList.add("in"), i * 900);
   });
