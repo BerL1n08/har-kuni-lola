@@ -648,7 +648,10 @@ let domeTimer;
 function setSleep(on) {
   $("#today").classList.toggle("night", on); $("#sleep").hidden = !on;
   const d = $("#dome"); clearTimeout(domeTimer);
-  if (on) { d.classList.remove("lift"); d.style.display = ""; }
+  if (on) {                                   // qalpoq yuqoridan sekin tushadi
+    if (d.style.display === "none") { d.classList.add("lift"); d.style.display = ""; void d.getBoundingClientRect(); }
+    d.classList.remove("lift");
+  }
   else if (d.style.display !== "none") { d.classList.add("lift"); domeTimer = setTimeout(() => { d.style.display = "none"; }, 2000); }
 }
 // Kapalaklar: har kuni 2–3 tasi keladi — biri gulga, biri bargga qo'nadi, uchinchisi atrofida aylanadi
@@ -698,8 +701,6 @@ function enterNight() {
   nightMode = true; applyTheme();
   if (shownDay < 1) return;
   asleep = true; hideButterfly(); $("#secret").hidden = true;
-  const d = $("#dome"); clearTimeout(domeTimer);
-  d.classList.add("lift"); d.style.display = ""; void d.getBoundingClientRect();
   setSleep(true);            // qalpoq yuqoridan sekin tushadi
   openBloom(.45);            // lola sekin yarim yopiladi
 }
@@ -725,6 +726,7 @@ function show(n, scroll) {
   sign.classList.remove("on");
   $("#secret").hidden = true; hideButterfly();
   shownDay = n;
+  if (nightMode && n >= 1) asleep = true;     // tunda har bir kunga o'tganda shisha qaytadan yopiladi — o'zi ochadi
   // gulni yopiq holatga darhol qaytarib, keyin sekin ochamiz
   bloom.classList.add("reset"); bloom.style.setProperty("--p", 0);
   void bloom.getBoundingClientRect(); bloom.classList.remove("reset");
