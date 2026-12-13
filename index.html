@@ -49,7 +49,74 @@
     padding: 22px 16px calc(28px + var(--safe-b));
     display: grid; gap: 16px; align-content: start;
   }
-  header { text-align: center; padding-top: 6px; }
+  header { position: relative; text-align: center; padding-top: 6px; }
+
+  /* --- Qorli shar tugmasi (tepada o'ngda) --- */
+  .globe-btn {
+    position: absolute; right: 0; top: 0; width: 48px; height: 48px; padding: 0; border-radius: 50%;
+    -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: manipulation;
+    background: #FFF3C9; border: 1px solid var(--line); display: grid; place-items: center;
+    box-shadow: 0 8px 18px -10px rgba(200, 130, 0, .6);
+  }
+  .globe-btn svg { width: 30px; height: 34px; display: block; }
+  .globe-btn.new::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(245, 183, 10, .55);
+    animation: ring 2.2s ease-out infinite;
+  }
+  @keyframes ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+  /* "Sizga sovg'a" yozuvi: shar birinchi marta ochilguncha tugma ostida chiqadi */
+  .globe-tip {
+    position: absolute; right: -4px; top: 56px; z-index: 2; white-space: nowrap; pointer-events: none; text-align: center;
+    padding: 5px 9px; border-radius: 12px; background: #FFE7A0; color: #6B4706; border: 1px solid #F2C94C;
+    font: 800 12px/1.2 "Nunito", sans-serif; box-shadow: 0 8px 16px -8px rgba(200, 130, 0, .6);
+    opacity: 0; transform: translateY(6px); transition: opacity .6s, transform .6s;
+  }
+  .globe-tip::before {
+    content: ""; position: absolute; top: -6px; right: 19px; width: 10px; height: 10px; background: #FFE7A0;
+    border-left: 1px solid #F2C94C; border-top: 1px solid #F2C94C; transform: rotate(45deg);
+  }
+  .globe-tip.show { opacity: 1; transform: none; animation: tipbob 2.4s ease-in-out .6s infinite; }
+  @keyframes tipbob { 50% { transform: translateY(3px); } }
+  .nightmode .globe-tip { background: #3A3170; color: #FFE7A8; border-color: rgba(255, 214, 120, .45); }
+  .nightmode .globe-tip::before { background: #3A3170; border-color: rgba(255, 214, 120, .45); }
+  @media (prefers-reduced-motion: reduce) { .globe-tip.show { animation: none; } }
+  .globe-btn:focus-visible { outline: 3px solid rgba(181, 106, 0, .5); outline-offset: 3px; }
+
+  /* --- Qorli shar oynasi --- */
+  .globe-modal {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px 16px calc(20px + var(--safe-b));
+    background: rgba(30, 20, 6, .8); opacity: 0; pointer-events: none; transition: opacity .45s ease;
+  }
+  .globe-modal.show { opacity: 1; pointer-events: auto; }
+  body.globe-open .scroll-hint { display: none; }
+  .globe-box { width: min(86vw, 340px); text-align: center; transform: translateY(20px) scale(.96); transition: transform .5s cubic-bezier(.2, .9, .3, 1.15); }
+  .globe-modal.show .globe-box { transform: none; }
+  .globe { position: relative; width: 100%; aspect-ratio: 300 / 340; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .globe > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .globe canvas { position: absolute; left: 7.333%; top: 6.471%; width: 85.333%; height: 75.294%; border-radius: 50%; pointer-events: none; }
+  .globe.shake { animation: wobble .6s ease-in-out; }
+  @keyframes wobble { 20% { transform: rotate(-4deg); } 45% { transform: rotate(3.5deg); } 70% { transform: rotate(-2deg); } 100% { transform: none; } }
+  .globe-cap { margin-top: 14px; color: #FFF4D6; font-weight: 800; font-size: 15px; line-height: 1.4; }
+  .globe-cap small { display: block; font-weight: 600; font-size: 13px; opacity: .8; margin-top: 2px; }
+  .globe-close {
+    position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 46px; height: 46px; border-radius: 50%;
+    border: 0; cursor: pointer; background: rgba(255, 255, 255, .16); color: #fff; font: 800 20px "Nunito", sans-serif; touch-action: manipulation;
+  }
+  .nightmode .globe-btn { background: rgba(255, 214, 120, .12); border-color: rgba(255, 214, 120, .3); }
+  .nightmode .globe-modal { background: rgba(10, 8, 30, .84); }
+  /* kechasi shar ichidagi surat ham tungi tusga kiradi */
+  .globe .night-tint { opacity: 0; }
+  .globe .photo { transition: opacity .9s ease; }
+  .nightmode .globe .night-tint { opacity: .45; }
+  .globe-dream { margin-top: 12px; font: italic 700 20px "Cormorant Garamond", Georgia, serif; color: #FFE7A8; }
+  .globe-info {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 22px; padding: 0; margin-left: 4px; vertical-align: 2px;
+    border-radius: 50%; border: 1px solid rgba(255, 244, 214, .35); background: transparent; color: rgba(255, 244, 214, .6);
+    font: italic 700 12px Georgia, serif; cursor: pointer; touch-action: manipulation;
+  }
+  .globe-credit { display: inline-block; margin-top: 6px; font-size: 11px; color: rgba(255, 244, 214, .6); text-decoration: none; }
+  .globe-place { display: block; font: italic 700 19px "Cormorant Garamond", Georgia, serif; color: #FFE7A8; margin-bottom: 6px; }
+  @media (prefers-reduced-motion: reduce) { .globe-btn.new::after, .globe.shake { animation: none; } }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
     background: #FFF3C9; border: 1px solid var(--line); color: #9A6B00;
@@ -64,6 +131,9 @@
     box-shadow: 0 24px 50px -22px rgba(201, 131, 0, .45), inset 0 1px 0 #fff;
   }
   .card.enter { animation: enter .6s cubic-bezier(.2, .9, .3, 1.15) both; }
+  /* kapalaklar karta chetidan uchib kiradi — sahifa yon tomonga kengayib ketmasin */
+  #today { overflow: hidden; overflow: clip; }
+  html { overflow-x: hidden; }
   @keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 
   .daylabel { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B08A3E; }
@@ -373,6 +443,8 @@
 
 <main>
   <header>
+    <button class="globe-btn" id="globeBtn" type="button" aria-label="Qorli sharni ochish"><svg viewBox="0 0 30 34" aria-hidden="true"><circle cx="15" cy="13" r="11.5" fill="#DCE6EE" stroke="#E2B84A" stroke-width="1.6"/><path d="M4.5 18 C9 16.5 21 16.5 25.5 18 C24 21.5 20 24.5 15 24.5 C10 24.5 6 21.5 4.5 18 Z" fill="#C9362A"/><rect x="10" y="11" width="9" height="7" fill="#FBF8F2"/><path d="M9.2 11.5 L12 8.5 L17 8.5 L19.8 11.5 Z" fill="#566070"/><rect x="10.5" y="5.5" width="2.6" height="6" fill="#FBF8F2"/><path d="M10.2 6 L11.8 1.8 L13.4 6 Z" fill="#566070"/><rect x="19" y="9" width="2.6" height="9" fill="#FBF8F2"/><path d="M18.7 9.3 L20.3 6.8 L21.9 9.3 Z" fill="#566070"/><circle cx="7.5" cy="8" r=".9" fill="#fff"/><circle cx="23" cy="6" r=".8" fill="#fff"/><path d="M6 24 H24 L22 31 H8 Z" fill="#B07A3C"/><rect x="7" y="30" width="16" height="3" rx="1.2" fill="#7A4E22"/></svg></button>
+    <span class="globe-tip" id="globeTip" aria-hidden="true">Sizga<br>sovg‘a 🎁</span>
     <span class="badge">Har kuni bitta lola</span>
     <div class="name" id="hName">Kamola</div>
   </header>
@@ -468,6 +540,45 @@
   Guldastangizni ko‘ring <span class="arrow" aria-hidden="true">↓</span>
 </button>
 
+<div class="globe-modal" id="globeModal" role="dialog" aria-modal="true" aria-label="Qorli shar" hidden>
+  <button class="globe-close" id="globeClose" type="button" aria-label="Yopish">✕</button>
+  <div class="globe-box">
+    <div class="globe" id="globe">
+      <svg class="scene" viewBox="0 0 300 340" aria-hidden="true">
+        <defs>
+          <clipPath id="gClip"><circle cx="150" cy="150" r="128"/></clipPath>
+          <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B47F42"/><stop offset="1" stop-color="#6E4520"/></linearGradient>
+          <linearGradient id="gPhotoTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5D1CE" stop-opacity="1"/><stop offset="1" stop-color="#D5D1CE" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g clip-path="url(#gClip)">
+          <!-- Haqiqiy surat: Noyshvanshtayn qasri kuzda (Otto Domes, CC BY-SA 4.0, Wikimedia Commons) -->
+          <rect class="photo-sky" x="0" y="0" width="300" height="300" fill="#D5D1CE"/>
+          <image class="photo" id="phA" x="22" y="22" width="256" height="256" preserveAspectRatio="xMidYMid slice"/>
+          <image class="photo" id="phB" x="22" y="22" width="256" height="256" preserveAspectRatio="xMidYMid slice" style="opacity:0"/>
+          <rect class="photo-sky sky-fade" x="0" y="58" width="300" height="10" fill="url(#gPhotoTop)"/>
+          <rect class="night-tint" x="0" y="0" width="300" height="300" fill="#16123A"/>
+        </g>
+      </svg>
+      <canvas id="snow"></canvas>
+      <svg class="glass" viewBox="0 0 300 340" aria-hidden="true" style="pointer-events:none">
+        <circle cx="150" cy="150" r="128" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="3"/>
+        <path d="M58 92 C74 60 104 38 138 32" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>
+        <path d="M240 190 C232 214 216 232 196 244" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="86" cy="62" r="4" fill="#fff" opacity=".85"/>
+        <!-- taglik: shar uning ichiga o'rnashib turadi (shisha va qordan ustda) -->
+        <path d="M52 262 H248 L232 326 H68 Z" fill="url(#gWood)"/>
+        <rect x="46" y="256" width="208" height="12" rx="6" fill="#C9934E"/>
+        <rect x="62" y="322" width="176" height="12" rx="6" fill="#5E3A1A"/>
+        <rect x="104" y="280" width="92" height="28" rx="7" fill="#F2D27A" stroke="#C9A040" stroke-width="1.5"/>
+        <text x="150" y="301" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="21" fill="#7A4E12">Kamola</text>
+      </svg>
+    </div>
+    <div class="globe-cap"><span class="globe-place" id="globePlace">Noyshvanshtayn qasri · Germaniya</span>Telefoningizni silkiting ❄️<small>yoki sharni bosing</small></div>
+    <div class="globe-dream">Orzuingizga sayohat qiling ✈️ <button type="button" class="globe-info" id="globeInfo" aria-label="Surat muallifi" aria-expanded="false">i</button></div>
+    <a class="globe-credit" id="globeCredit" hidden href="https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_Herbst.jpg" target="_blank" rel="noopener">Foto: Otto Domes · CC BY-SA 4.0</a>
+  </div>
+</div>
+
 <script>
 /* ====== SOZLAMALAR ====== */
 const CONFIG = {
@@ -499,7 +610,7 @@ const DAYS = [
   "Yigirma lola! Hammasi haqiqiy bo‘lganida, xonangiz quyoshdek sariq bo‘lib ketardi 🌷",
   "Bugungi savol: sizni nima eng ko‘p xursand qiladi? Kichik narsa bo‘lsa ham ayting 🙂",
   "Yil tugashiga oz qoldi. Bu yilning eng yoqimli lahzalaridan biri — siz bilan tanishganim.",
-  "Yangi yil arafasi 🎄 Bugun kechqurun qanday tilak qilsangiz, albatta amalga oshsin. Men ham bitta tilak qilaman 🙂",
+  "Yangi yil arafasi ✨ Bugun kechqurun qanday tilak qilsangiz, albatta amalga oshsin. Men ham bitta tilak qilaman 🙂",
   "Yangi yilingiz muborak, Kamola! ✨ 2027-yil sizga sog‘lik, xotirjamlik va ko‘p-ko‘p quvonch olib kelsin 💛",
   "Yangi yilda ham lolalar ochilishda davom etyapti. Ular sizni har kuni kutib turadi 🌷",
   "Bugungi savol: bu yil o‘zingiz uchun qanday maqsad qo‘ydingiz? Men sizni qo‘llab-quvvatlayman.",
@@ -681,7 +792,7 @@ function butterflyIn(count) {
     const b = document.createElement("div");
     b.className = "bfly " + k;
     b.appendChild(tpl.content.cloneNode(true));
-    b.addEventListener("click", (e) => { e.stopPropagation(); b.className = "bfly out " + k; });
+    b.addEventListener("click", (e) => { e.stopPropagation(); b.className = "bfly out " + k; notifyAction("butterfly"); });
     b.addEventListener("animationend", (e) => { if (e.animationName === "flyin" || e.animationName === "flyinL" || e.animationName === "orbit") b.classList.add("rest"); });
     box.appendChild(b);
     setTimeout(() => b.classList.add("in"), i * 900);
@@ -702,6 +813,12 @@ function post(event, data) {
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ event, data }), keepalive: true
   }).then(r => r.ok).catch(() => false);
+}
+// Abdullaga xabar: shisha ochilganda va kapalak uchirilganda (har biri bir kirishda bir marta)
+const notified = {};
+function notifyAction(what) {
+  if (notified[what]) return; notified[what] = true;
+  deviceInfo().then(device => post("action", { what, day: shownDay, device, me: isMe }));
 }
 function revealSecret() {
   const box = $("#secret");
@@ -858,7 +975,7 @@ const wrap = $("#bloomWrap");
 function onBloomTap(e) {
   if (e.target.closest && e.target.closest(".bfly")) return;
   if (shownDay < 1) return;
-  if (asleep) { wake(); taps = []; return; }
+  if (asleep) { wake(); taps = []; notifyAction("dome"); return; }
   const t = Date.now(); taps = taps.filter(x => t - x < 1300); taps.push(t);
   if (taps.length >= 3) { taps = []; revealSecret(); }
 }
@@ -903,6 +1020,277 @@ $("#replyForm").addEventListener("submit", async (e) => {
   else rd.textContent = "Yuborilmadi — internetni tekshirib, qayta urinib ko‘ring.";
   rd.hidden = false;
 });
+
+/* --- Qorli shar ichidagi 100 ta joy (Wikimedia Commons, bepul litsenziyalar) --- */
+const PLACES = [
+  {"n": "Noyshvanshtayn qasri · Germaniya", "s": "castle.jpg", "a": "Otto Domes", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_Herbst.jpg"},
+  {"n": "Eltz qasri · Germaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Burg_Eltz_am_fr%C3%BChen_Morgen.jpg/960px-Burg_Eltz_am_fr%C3%BChen_Morgen.jpg", "a": "Johannes Dörrstock", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Burg_Eltz_am_fr%C3%BChen_Morgen.jpg"},
+  {"n": "Hohentsollern qasri · Germaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Burg_Hohenzollern_ak.jpg/960px-Burg_Hohenzollern_ak.jpg", "a": "A. Kniesel (=  Lauffen", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_ak.jpg"},
+  {"n": "Tsugshpitse va Aybze ko‘li · Germaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Grainau%2C_Eibsee%2C_Zugspitze_und_Ludwigsinsel.JPG/960px-Grainau%2C_Eibsee%2C_Zugspitze_und_Ludwigsinsel.JPG", "a": "Dguendel", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Grainau,_Eibsee,_Zugspitze_und_Ludwigsinsel.JPG"},
+  {"n": "Rotenburg · Germaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rothenburg_BW_4.JPG/960px-Rothenburg_BW_4.JPG", "a": "Berthold Werner", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Rothenburg_BW_4.JPG"},
+  {"n": "Brandenburg darvozasi · Berlin", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/960px-Brandenburger_Tor_abends.jpg", "a": "Thomas Wolf, www.foto-tw.de", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg"},
+  {"n": "Shpayxershtadt · Gamburg", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Speicherstadt_abends.jpg/960px-Speicherstadt_abends.jpg", "a": "Thomas Wolf, www.foto-tw.de", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg"},
+  {"n": "Saroy ko‘prigi · Sankt-Peterburg", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Saint_Petersburg._View_to_Palace_Bridge_at_night_%282%29.jpg/960px-Saint_Petersburg._View_to_Palace_Bridge_at_night_%282%29.jpg", "a": "Bestalex", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Saint_Petersburg._View_to_Palace_Bridge_at_night_(2).jpg"},
+  {"n": "Petergof · Sankt-Peterburg", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Grand_Cascade_of_Peterhof_01.jpg/960px-Grand_Cascade_of_Peterhof_01.jpg", "a": "Florstein (Telegram:WikiPhoto.Space)", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Grand_Cascade_of_Peterhof_01.jpg"},
+  {"n": "Keukenhof lolalar bog‘i · Niderlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Keukenhof_tulips_-_17591061520.jpg/960px-Keukenhof_tulips_-_17591061520.jpg", "a": "Willem van Valk", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Keukenhof_tulips_-_17591061520.jpg"},
+  {"n": "Kinderdeyk tegirmonlari · Niderlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Overwaard_Mill_No.4%2C_sunrise.jpg/960px-Overwaard_Mill_No.4%2C_sunrise.jpg", "a": "Dmytro Balkhovitin", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Overwaard_Mill_No.4,_sunrise.jpg"},
+  {"n": "Eyfel minorasi · Parij", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/960px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg", "a": "Getfunky Paris", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"},
+  {"n": "Shambor qasri · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Chambord_Castle_Northwest_facade.jpg/960px-Chambord_Castle_Northwest_facade.jpg", "a": "Benh LIEU SONG", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Chambord_Castle_Northwest_facade.jpg"},
+  {"n": "Lavanda dalalari · Provans", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Lavender_field_in_Valensole.jpg/960px-Lavender_field_in_Valensole.jpg", "a": "Einaz80", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lavender_field_in_Valensole.jpg"},
+  {"n": "Etreta qoyalari · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Aiguille_et_Porte_d%C2%B4Aval.jpg/960px-Aiguille_et_Porte_d%C2%B4Aval.jpg", "a": "Jörg Braukmann", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Aiguille_et_Porte_d%C2%B4Aval.jpg"},
+  {"n": "Annesi · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/The_Palais_de_l%27Isle_%2813878026023%29.jpg/960px-The_Palais_de_l%27Isle_%2813878026023%29.jpg", "a": "Kosala Bandara from London, England", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:The_Palais_de_l%27Isle_(13878026023).jpg"},
+  {"n": "Kolizey · Rim", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg", "a": "Diliff", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg"},
+  {"n": "Rialto ko‘prigi · Venetsiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Ponte_di_Rialto_Venice_1.jpg/960px-Ponte_di_Rialto_Venice_1.jpg", "a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg"},
+  {"n": "Manarola · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg/960px-Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg", "a": "This Photo was taken by Timothy A. Gon…", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg"},
+  {"n": "Val d‘Orcha · Toskana", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/I_cipressi_della_Val_D%27Orcia.jpg/960px-I_cipressi_della_Val_D%27Orcia.jpg", "a": "Carlo cattaneo fotografie", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:I_cipressi_della_Val_D%27Orcia.jpg"},
+  {"n": "Tre Chime · Dolomit Alplari", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Valle_della_Rienza_and_Tre_Cime_di_Lavaredo_from_Alpe_Specie%2C_Val_Pusteria%2C_Trentino-Alto_Adige%2C_Italy%2C_2025_October.jpg/960px-Valle_della_Rienza_and_Tre_Cime_di_Lavaredo_from_Alpe_Specie%2C_Val_Pusteria%2C_Trentino-Alto_Adige%2C_Italy%2C_2025_October.jpg", "a": "Ximonic (Simo Räsänen)", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Valle_della_Rienza_and_Tre_Cime_di_Lavaredo_from_Alpe_Specie,_Val_Pusteria,_Trentino-Alto_Adige,_Italy,_2025_October.jpg"},
+  {"n": "Brayes ko‘li · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lago_di_Braies_South_Tyrol_5.jpg/960px-Lago_di_Braies_South_Tyrol_5.jpg", "a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lago_di_Braies_South_Tyrol_5.jpg"},
+  {"n": "Sechеda · Dolomit Alplari", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Saslonch_Sella_Pic_Seceda_inviern.jpg/960px-Saslonch_Sella_Pic_Seceda_inviern.jpg", "a": "This Photo was taken by Wolfgang Morod…", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Saslonch_Sella_Pic_Seceda_inviern.jpg"},
+  {"n": "Matterxorn · Shveysariya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Matterhorn_Riffelsee_Spiegelung.jpg/960px-Matterhorn_Riffelsee_Spiegelung.jpg", "a": "Robertuswiki", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Matterhorn_Riffelsee_Spiegelung.jpg"},
+  {"n": "Oyshinen ko‘li · Shveysariya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Oeschinensee_0437.jpg/960px-Oeschinensee_0437.jpg", "a": "Martin Thurnherr", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Oeschinensee_0437.jpg"},
+  {"n": "Baxalp ko‘li · Shveysariya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ferienwohnung-grindelwald-chalet-anemone-bachalpsee.jpg/960px-Ferienwohnung-grindelwald-chalet-anemone-bachalpsee.jpg", "a": "Yannick.stoldt", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ferienwohnung-grindelwald-chalet-anemone-bachalpsee.jpg"},
+  {"n": "Shilyon qasri · Shveysariya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Schweiz_Schloss_Chillon_Gesamtansicht.jpg/960px-Schweiz_Schloss_Chillon_Gesamtansicht.jpg", "a": "Benjamin Gimmel BenHur", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Schweiz_Schloss_Chillon_Gesamtansicht.jpg"},
+  {"n": "Shyonbrunn saroyi · Vena", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Schloss_Sch%C3%B6nbrunn_Wien_2014_%28Zuschnitt_1%29.jpg/960px-Schloss_Sch%C3%B6nbrunn_Wien_2014_%28Zuschnitt_1%29.jpg", "a": "Thomas Wolf, www.foto-tw.de", "l": "CC BY-SA 3.0 de", "u": "https://commons.wikimedia.org/wiki/File:Schloss_Sch%C3%B6nbrunn_Wien_2014_(Zuschnitt_1).jpg"},
+  {"n": "Parlament binosi · Budapesht", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hungarian_Parliament_Building_2023-9.jpg/960px-Hungarian_Parliament_Building_2023-9.jpg", "a": "Pierre Blaché", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg"},
+  {"n": "Ispaniya maydoni · Sevilya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Seville%2C_Plaza_de_Espa%C3%B1a_%2838625005691%29_%28edited%29.jpg/960px-Seville%2C_Plaza_de_Espa%C3%B1a_%2838625005691%29_%28edited%29.jpg", "a": "Dmitry Dzhus from London", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Seville,_Plaza_de_Espa%C3%B1a_(38625005691)_(edited).jpg"},
+  {"n": "Alhambra · Granada", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg/960px-Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg", "a": "Slaunger", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg"},
+  {"n": "Pena saroyi · Portugaliya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg/960px-Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg", "a": "CEphoto, Uwe Aranas", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg"},
+  {"n": "Porto · Portugaliya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ribeira_from_Dom_Luis_I_bridge_%284%29.jpg/960px-Ribeira_from_Dom_Luis_I_bridge_%284%29.jpg", "a": "Krzysztof Golik", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ribeira_from_Dom_Luis_I_bridge_(4).jpg"},
+  {"n": "Ponta da Pyedade · Portugaliya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ponta_da_Piedade%2C_Lagos_%2820083809934%29.jpg/960px-Ponta_da_Piedade%2C_Lagos_%2820083809934%29.jpg", "a": "Paul Wilkinson from London, United Kin…", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade,_Lagos_(20083809934).jpg"},
+  {"n": "Plitvitse ko‘llari · Xorvatiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Plitvice_Lakes1.jpg/960px-Plitvice_Lakes1.jpg", "a": "Tesla Delacroix", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Plitvice_Lakes1.jpg"},
+  {"n": "Boxin ko‘li · Sloveniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bohinjsko_jezero_2.jpg/960px-Bohinjsko_jezero_2.jpg", "a": "Smihael", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bohinjsko_jezero_2.jpg"},
+  {"n": "Morskiye Oko · Polsha", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Morskie_Oko_o_poranku.jpg/960px-Morskie_Oko_o_poranku.jpg", "a": "Aneta Pawska", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Morskie_Oko_o_poranku.jpg"},
+  {"n": "Navagio qirg‘og‘i · Gretsiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Navagio_beach_Zakynthos_3.jpg/960px-Navagio_beach_Zakynthos_3.jpg", "a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Navagio_beach_Zakynthos_3.jpg"},
+  {"n": "Reyne · Lofoten, Norvegiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Reine_Lofoten_2009.JPG/960px-Reine_Lofoten_2009.JPG", "a": "(Please credit as \"Petr Šmerkl, Wikipe…", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Reine_Lofoten_2009.JPG"},
+  {"n": "Geyranger fyordi · Norvegiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Panorama_of_Geirangerfjord_from_Skagefla.jpg/960px-Panorama_of_Geirangerfjord_from_Skagefla.jpg", "a": "Carsten Steger", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Panorama_of_Geirangerfjord_from_Skagefla.jpg"},
+  {"n": "Preykestolen · Norvegiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Panorama_of_Lysefjord.jpg/960px-Panorama_of_Lysefjord.jpg", "a": "Carsten Steger", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Panorama_of_Lysefjord.jpg"},
+  {"n": "Skogafoss sharsharasi · Islandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sk%C3%B3gafoss_July_2014.JPG/960px-Sk%C3%B3gafoss_July_2014.JPG", "a": "Martin Falbisoner", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_July_2014.JPG"},
+  {"n": "Kirkyufell · Islandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Kirkjufell_in_winter.jpg/960px-Kirkjufell_in_winter.jpg", "a": "Beardhatcode", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Kirkjufell_in_winter.jpg"},
+  {"n": "Yokulsarlon muz ko‘li · Islandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Jokulsarlon_lake%2C_Iceland.jpg/960px-Jokulsarlon_lake%2C_Iceland.jpg", "a": "Kenny Muir", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Jokulsarlon_lake,_Iceland.jpg"},
+  {"n": "Eylin Donan qasri · Shotlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Eilean_Donan_at_Dusk.jpg/960px-Eilean_Donan_at_Dusk.jpg", "a": "Syxaxis Photography", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_at_Dusk.jpg"},
+  {"n": "Storr qoyalari · Shotlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Old_Man_Of_Storr_%28148017623%29.jpeg/960px-Old_Man_Of_Storr_%28148017623%29.jpeg", "a": "Doris Feigl", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Old_Man_Of_Storr_(148017623).jpeg"},
+  {"n": "Mo‘er qoyalari · Irlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ireland_Cliffs_of_Moher_BW_2025-09-11_14-48-01.jpg/960px-Ireland_Cliffs_of_Moher_BW_2025-09-11_14-48-01.jpg", "a": "Berthold Werner", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ireland_Cliffs_of_Moher_BW_2025-09-11_14-48-01.jpg"},
+  {"n": "Tauer ko‘prigi · London", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tower_Bridge_London_Feb_2006.jpg/960px-Tower_Bridge_London_Feb_2006.jpg", "a": "Diliff", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg"},
+  {"n": "Nyuhavn · Kopengagen", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Nyhavn%2C_Copenhagen%2C_20220618_1728_7354.jpg/960px-Nyhavn%2C_Copenhagen%2C_20220618_1728_7354.jpg", "a": "Jakub Hałun", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Nyhavn,_Copenhagen,_20220618_1728_7354.jpg"},
+  {"n": "Shimoliy yog‘du · Laplandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Gentle_but_wide_green_aurora_display_over_Levi%2C_Kittil%C3%A4%2C_Lapland%2C_Finland%2C_2023_September_-_2.jpg/960px-Gentle_but_wide_green_aurora_display_over_Levi%2C_Kittil%C3%A4%2C_Lapland%2C_Finland%2C_2023_September_-_2.jpg", "a": "Ximonic (Simo Räsänen)", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Gentle_but_wide_green_aurora_display_over_Levi,_Kittil%C3%A4,_Lapland,_Finland,_2023_September_-_2.jpg"},
+  {"n": "Luvr · Parij", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/960px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", "a": "Benh LIEU SONG", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg"},
+  {"n": "Trevi favvorasi · Rim", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Fontaine_Trevi_-_Rome.jpg/960px-Fontaine_Trevi_-_Rome.jpg", "a": "Wilfredo Rodríguez (Wilfredor)", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg"},
+  {"n": "Venetsiya kanallari · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Gondolas%2C_Grand_Canal%2C_Venice.jpg/960px-Gondolas%2C_Grand_Canal%2C_Venice.jpg", "a": "Peter K Burian", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Gondolas,_Grand_Canal,_Venice.jpg"},
+  {"n": "Qirollik saroyi · Madrid", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Madrid_May_2014-35a.jpg/960px-Madrid_May_2014-35a.jpg", "a": "Alvesgaspar", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Madrid_May_2014-35a.jpg"},
+  {"n": "Lissabon tramvayi · Portugaliya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tram_28_%2834791358090%29.jpg/960px-Tram_28_%2834791358090%29.jpg", "a": "Shadowgate from Novara, ITALY", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Tram_28_(34791358090).jpg"},
+  {"n": "Belen minorasi · Lissabon", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-35-39.jpg/960px-Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-35-39.jpg", "a": "Berthold Werner", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-35-39.jpg"},
+  {"n": "Nitstsa · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Nice_from_Castle_Hill_01.jpg/960px-Nice_from_Castle_Hill_01.jpg", "a": "Spike", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Nice_from_Castle_Hill_01.jpg"},
+  {"n": "Big Ben · London", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Palace_of_Westminster%2C_London_-_Feb_2007.jpg/960px-Palace_of_Westminster%2C_London_-_Feb_2007.jpg", "a": "Diliff", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg"},
+  {"n": "Edinburg · Shotlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Castle%2C_City_of_Edinburgh_%28IMG_20190628_180330%29.jpg/960px-Castle%2C_City_of_Edinburgh_%28IMG_20190628_180330%29.jpg", "a": "Matti Blume", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Castle,_City_of_Edinburgh_(IMG_20190628_180330).jpg"},
+  {"n": "Amsterdam kanallari · Niderlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Amsterdam%2C_Herengracht_130tm148_RM1745tm52_bij_de_Anton_Jolingbrug_IMG_3407_2024-06-24_12.57.jpg/960px-Amsterdam%2C_Herengracht_130tm148_RM1745tm52_bij_de_Anton_Jolingbrug_IMG_3407_2024-06-24_12.57.jpg", "a": "Michielverbeek", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Herengracht_130tm148_RM1745tm52_bij_de_Anton_Jolingbrug_IMG_3407_2024-06-24_12.57.jpg"},
+  {"n": "Gran-Plas · Bryussel", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg/960px-Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg", "a": "Diego Delso", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Edificios_en_la_Grand-Place,_Bruselas,_B%C3%A9lgica,_2021-12-15,_DD_184-186_HDR.jpg"},
+  {"n": "Kolmar · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Petite_Venise_depuis_le_pont_de_la_rue_des_%C3%89coles_%28Colmar%29_%288%29.jpg/960px-Petite_Venise_depuis_le_pont_de_la_rue_des_%C3%89coles_%28Colmar%29_%288%29.jpg", "a": "Gzen92", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Petite_Venise_depuis_le_pont_de_la_rue_des_%C3%89coles_(Colmar)_(8).jpg"},
+  {"n": "Stokgolm · Shvetsiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG/960px-Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG", "a": "Øyvind Holmstad", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG"},
+  {"n": "Bergen · Norvegiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_118-121_PAN.jpg/960px-Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_118-121_PAN.jpg", "a": "Diego Delso", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bryggen,_Bergen,_Noruega,_2019-09-08,_DD_118-121_PAN.jpg"},
+  {"n": "Qishki saroy · Sankt-Peterburg", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Winter_Palace-2025-09-msu---2707.jpg/960px-Winter_Palace-2025-09-msu---2707.jpg", "a": "Matthias Süßen", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Winter_Palace-2025-09-msu---2707.jpg"},
+  {"n": "Tsvinger · Drezden", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Dresden-Zwinger-Wallpavillion-gp.jpg/960px-Dresden-Zwinger-Wallpavillion-gp.jpg", "a": "Wikimedia Commons", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Dresden-Zwinger-Wallpavillion-gp.jpg"},
+  {"n": "Zanjirli ko‘prik · Budapesht", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg/960px-Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg", "a": "Wilfredo Rodríguez (Wilfredor)", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg"},
+  {"n": "Galata minorasi · Istanbul", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Istanbul_Galata_Tower_IMG_7475_1800.jpg/960px-Istanbul_Galata_Tower_IMG_7475_1800.jpg", "a": "Alexxx1979", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Istanbul_Galata_Tower_IMG_7475_1800.jpg"},
+  {"n": "Gdansk · Polsha", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Poland%2C_Gdansk%2C_Old_Town%2C_Neptune%27s_Fountain_150501-50.jpg/960px-Poland%2C_Gdansk%2C_Old_Town%2C_Neptune%27s_Fountain_150501-50.jpg", "a": "Richardmaackphotography", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Poland,_Gdansk,_Old_Town,_Neptune%27s_Fountain_150501-50.jpg"},
+  {"n": "San’at va fan shaharchasi · Valensiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/%C3%81gora%2C_Ciudad_de_las_Artes_y_las_Ciencias%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-29%2C_DD_58.jpg/960px-%C3%81gora%2C_Ciudad_de_las_Artes_y_las_Ciencias%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-29%2C_DD_58.jpg", "a": "Diego Delso", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:%C3%81gora,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_Espa%C3%B1a,_2014-06-29,_DD_58.jpg"},
+  {"n": "Riga · Latviya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg/960px-House_of_Blackheads_at_Dusk_3%2C_Riga%2C_Latvia_-_Diliff.jpg", "a": "Diliff", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:House_of_Blackheads_at_Dusk_3,_Riga,_Latvia_-_Diliff.jpg"},
+  {"n": "Versal saroyi · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Water_reflection_of_the_Orangerie_garden_and_Palace_of_Versailles_with_blue_sky_in_France.jpg/960px-Water_reflection_of_the_Orangerie_garden_and_Palace_of_Versailles_with_blue_sky_in_France.jpg", "a": "Basile Morin", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_the_Orangerie_garden_and_Palace_of_Versailles_with_blue_sky_in_France.jpg"},
+  {"n": "Aleksandr III ko‘prigi · Parij", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pont-Alexandre-III-et-Invalides.jpg/960px-Pont-Alexandre-III-et-Invalides.jpg", "a": "Dimitri Destugues", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Pont-Alexandre-III-et-Invalides.jpg"},
+  {"n": "Ponte Vekkio · Florensiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ponte_Vecchio_at_dusk_1.JPG/960px-Ponte_Vecchio_at_dusk_1.JPG", "a": "Martin Falbisoner", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_at_dusk_1.JPG"},
+  {"n": "Verona amfiteatri · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Italy_-_Verona_-_Arena.jpg/960px-Italy_-_Verona_-_Arena.jpg", "a": "Arne Müseler", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Italy_-_Verona_-_Arena.jpg"},
+  {"n": "Komo ko‘li · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bellagio_panorama_from_Lake_Como_ferry.jpg/960px-Bellagio_panorama_from_Lake_Como_ferry.jpg", "a": "Daniel Case", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bellagio_panorama_from_Lake_Como_ferry.jpg"},
+  {"n": "Kapri oroli · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Capri_BW_2013-05-14_15-19-56_DxO.jpg/960px-Capri_BW_2013-05-14_15-19-56_DxO.jpg", "a": "Berthold Werner", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Capri_BW_2013-05-14_15-19-56_DxO.jpg"},
+  {"n": "Sehrli favvora · Barselona", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Magic_Fountain_Barcelona.jpg/960px-Magic_Fountain_Barcelona.jpg", "a": "Artourbcn", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Magic_Fountain_Barcelona.jpg"},
+  {"n": "Ronda ko‘prigi · Ispaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Ronda_-_View_from_Puente_Nuevo_-_5.jpg/960px-Ronda_-_View_from_Puente_Nuevo_-_5.jpg", "a": "Benjamin Smith", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ronda_-_View_from_Puente_Nuevo_-_5.jpg"},
+  {"n": "Segoviya akveduki · Ispaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Acueducto_de_Segovia_01.jpg/960px-Acueducto_de_Segovia_01.jpg", "a": "David Corral Gadea", "l": "CC BY-SA 3.0 es", "u": "https://commons.wikimedia.org/wiki/File:Acueducto_de_Segovia_01.jpg"},
+  {"n": "Savdo maydoni · Lissabon", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9656.jpg/960px-View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9656.jpg", "a": "Jakub Hałun", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg"},
+  {"n": "Bukingem saroyi · London", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Buckingham_Palace%2C_London_-_April_2009.jpg/960px-Buckingham_Palace%2C_London_-_April_2009.jpg", "a": "Diliff", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace,_London_-_April_2009.jpg"},
+  {"n": "Elbfilarmoniya · Gamburg", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%22Cap_San_Diego%22_%26_Elbphilharmonie_%28Hamburg%2C_2019%29.jpg/960px-%22Cap_San_Diego%22_%26_Elbphilharmonie_%28Hamburg%2C_2019%29.jpg", "a": "JoachimKohler-HB", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%22Cap_San_Diego%22_%26_Elbphilharmonie_(Hamburg,_2019).jpg"},
+  {"n": "Nimfenburg saroyi · Myunxen", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Image-Schloss_Nymphenburg_Munich_CC.jpg/960px-Image-Schloss_Nymphenburg_Munich_CC.jpg", "a": "Richard Bartz, Munich aka Makro Freak", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Image-Schloss_Nymphenburg_Munich_CC.jpg"},
+  {"n": "Reyxstag · Berlin", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Reichstag_building_Berlin_view_from_west_before_sunset.jpg/960px-Reichstag_building_Berlin_view_from_west_before_sunset.jpg", "a": "Jürgen Matern", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Reichstag_building_Berlin_view_from_west_before_sunset.jpg"},
+  {"n": "Belveder saroyi · Vena", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg/960px-Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg", "a": "Diego Delso", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg"},
+  {"n": "Jeneva favvorasi · Shveysariya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Arc-en-ciel_sur_le_jet_d%27eau_de_Gen%C3%A8ve_-_GT_2025.jpg/960px-Arc-en-ciel_sur_le_jet_d%27eau_de_Gen%C3%A8ve_-_GT_2025.jpg", "a": "Terragio67", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Arc-en-ciel_sur_le_jet_d%27eau_de_Gen%C3%A8ve_-_GT_2025.jpg"},
+  {"n": "Opera teatri · Oslo", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Oslo_Opera_House_-_2025.jpg/960px-Oslo_Opera_House_-_2025.jpg", "a": "Pierre Blaché", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Oslo_Opera_House_-_2025.jpg"},
+  {"n": "Moskva-Siti · Moskva", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Moscow_Business_Center_Jun2017.jpg/960px-Moscow_Business_Center_Jun2017.jpg", "a": "Pasquale Paolo Cardo from Finale Ligur…", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Moscow_Business_Center_Jun2017.jpg"},
+  {"n": "Bosfor ko‘prigi · Istanbul", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bosphorus_Bridge_%281973%29_in_Istanbul.jpg/960px-Bosphorus_Bridge_%281973%29_in_Istanbul.jpg", "a": "Huseyinakbas63", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_(1973)_in_Istanbul.jpg"},
+  {"n": "Sulton Ahmad masjidi · Istanbul", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/The_Blue_Mosque_at_sunset.jpg/960px-The_Blue_Mosque_at_sunset.jpg", "a": "Constantin Barbu", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:The_Blue_Mosque_at_sunset.jpg"},
+  {"n": "Akropol · Afina", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg/960px-Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg", "a": "A.Savin", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg"},
+  {"n": "Sorapis ko‘li · Italiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Lago_di_Sorapis_1.jpg/960px-Lago_di_Sorapis_1.jpg", "a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lago_di_Sorapis_1.jpg"},
+  {"n": "Trolltunga · Norvegiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Trolltunga_2.jpg/960px-Trolltunga_2.jpg", "a": "Steinar Talmoen", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Trolltunga_2.jpg"},
+  {"n": "Mulafossur · Farer orollari", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/G%C3%A1sadalur_%2820691451558%29.jpg/960px-G%C3%A1sadalur_%2820691451558%29.jpg", "a": "Stefan Wisselink", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:G%C3%A1sadalur_(20691451558).jpg"},
+  {"n": "Glenko · Shotlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Buachaille_Etive_Mor_from_Meall_a%27_Bhuridh.jpg/960px-Buachaille_Etive_Mor_from_Meall_a%27_Bhuridh.jpg", "a": "Gnck23", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Buachaille_Etive_Mor_from_Meall_a%27_Bhuridh.jpg"},
+  {"n": "Gigantlar yo‘lagi · Irlandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Giant%27s_Causeway_%2814%29.JPG/960px-Giant%27s_Causeway_%2814%29.JPG", "a": "Chmee2", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_(14).JPG"},
+  {"n": "Verdon darasi · Fransiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/960px-Verdon_Gorge_1.jpg", "a": "kallerna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Verdon_Gorge_1.jpg"},
+  {"n": "Selyalandsfoss · Islandiya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Seljalandsfoss_and_Glj%C3%BAfrab%C3%BAi%2C_July_2019.jpg/960px-Seljalandsfoss_and_Glj%C3%BAfrab%C3%BAi%2C_July_2019.jpg", "a": "Alexander Grebenkov", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Seljalandsfoss_and_Glj%C3%BAfrab%C3%BAi,_July_2019.jpg"},
+  {"n": "Bastay ko‘prigi · Germaniya", "s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bastei_%2896842487%29.jpeg/960px-Bastei_%2896842487%29.jpeg", "a": "Jurikowski", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Bastei_(96842487).jpeg"}
+];
+
+/* --- Qorli shar: tugma tepada o'ngda; silkitsa yoki bossa qor uchadi va joy almashadi --- */
+(function snowGlobe() {
+  const btn = $("#globeBtn"), modal = $("#globeModal"), globe = $("#globe"), cv = $("#snow"), ctx = cv.getContext("2d");
+  // "Sizga sovg'a" yozuvi: shu telefonda birinchi ko'ringanidan boshlab 24 soat turadi (shar ochilgan bo'lsa ham),
+  // keyin esa faqat shar hali ochilmagan bo'lsa chiqadi. Har bir telefon buni o'zi alohida eslaydi.
+  let isNew = true, firstSeen = Date.now();
+  try {
+    isNew = !localStorage.getItem("lola-shar");
+    firstSeen = Number(localStorage.getItem("lola-shar-tip")) || Date.now();
+    localStorage.setItem("lola-shar-tip", String(firstSeen));
+  } catch (e) {}
+  const tipDay = Date.now() - firstSeen < 24 * 3600 * 1000;
+  if (isNew || tipDay) {
+    btn.classList.add("new");
+    setTimeout(() => { if (btn.classList.contains("new")) $("#globeTip").classList.add("show"); }, 1500);
+  }
+  let W = 0, H = 0, R = 0, dpr = 1, flakes = [], raf = 0, last = 0, open = false;
+
+  // Joylar aralash tartibda: hammasi ko'rilmaguncha birortasi qaytarilmaydi (tartib shu telefonda saqlanadi)
+  let order = [], pos = 0, front = "phA", lastSwitch = 0, current = -1;
+  function shuffled() {
+    const a = PLACES.map((_, i) => i).slice(1);
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("lola-shar-tartib") || "null");
+    if (saved && Array.isArray(saved.o) && saved.o.length === PLACES.length - 1) { order = saved.o; pos = saved.p | 0; }
+  } catch (e) {}
+  const firstTime = !order.length;                       // birinchi marta — Noyshvanshtayn qasri
+  if (!order.length) order = shuffled();
+  function nextPlace() {
+    if (firstTime && current === -1) {
+      try { localStorage.setItem("lola-shar-tartib", JSON.stringify({ o: order, p: pos })); } catch (e) {}
+      return 0;
+    }
+    if (pos >= order.length) { order = shuffled(); pos = 0; }
+    const i = order[pos++];
+    try { localStorage.setItem("lola-shar-tartib", JSON.stringify({ o: order, p: pos })); } catch (e) {}
+    return i;
+  }
+  function setLayout(img, i) {
+    if (i === 0) { img.setAttribute("x", "-11.5"); img.setAttribute("y", "60"); img.setAttribute("width", "326.4"); img.setAttribute("height", "217.6"); img.setAttribute("preserveAspectRatio", "none"); }
+    else { img.setAttribute("x", "22"); img.setAttribute("y", "22"); img.setAttribute("width", "256"); img.setAttribute("height", "256"); img.setAttribute("preserveAspectRatio", "xMidYMid slice"); }
+  }
+  function showPlace(i, instant) {
+    current = i;
+    const p = PLACES[i], back = front === "phA" ? "phB" : "phA";
+    const img = document.getElementById(back), cur = document.getElementById(front);
+    setLayout(img, i);
+    const reveal = () => {
+      img.style.opacity = 1; cur.style.opacity = 0; front = back;
+      document.querySelector(".sky-fade").style.display = i === 0 ? "" : "none";
+      $("#globePlace").textContent = p.n;
+      const c = $("#globeCredit"); c.textContent = "Foto: " + p.a + " · " + p.l; c.href = p.u;
+    };
+    img.style.transition = instant ? "none" : "";
+    img.onload = reveal; img.onerror = () => {};
+    img.setAttribute("href", p.s);
+    if (img.complete && img.naturalWidth) reveal();
+    // keyingisini oldindan yuklab qo'yamiz — silkitganda darrov chiqadi
+    const ni = pos < order.length ? order[pos] : null;
+    if (ni != null) { const pre = new Image(); pre.src = PLACES[ni].s; }
+  }
+  function nextScene() {
+    const now = Date.now(); if (now - lastSwitch < 1200) return; lastSwitch = now;
+    showPlace(nextPlace());
+  }
+  const N = 110;
+  const groundY = (x) => H * .905;   // qor sharning tagiga, yog'och taglik ustiga to'planadi
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect(); W = r.width * dpr; H = r.height * dpr; R = W / 2;
+    cv.width = W; cv.height = H;
+  }
+  // Mayin qor: shar ochiq turganda doim sekin yog'ib turadi
+  let fall = [];
+  function initFall() {
+    fall = [];
+    for (let i = 0; i < 48; i++) fall.push({ x: Math.random() * W, y: Math.random() * H, r: (.9 + Math.random() * 1.4) * dpr, v: (11 + Math.random() * 17) * dpr, s: Math.random() * 6.28, a: .75 + Math.random() * .25 });
+  }
+  function init() {
+    initFall();
+    flakes = [];
+    for (let i = 0; i < N; i++) {
+      const x = W * (.12 + Math.random() * .76);
+      flakes.push({ x, y: groundY(x) - Math.random() * 7 * dpr, vx: 0, vy: 0, r: (1.1 + Math.random() * 1.9) * dpr, s: Math.random() * 6.28, rest: true });
+    }
+  }
+  function shake(power = 1) {
+    if (!reduceMotion) { globe.classList.remove("shake"); void globe.offsetWidth; globe.classList.add("shake"); }
+    for (const f of flakes) {
+      f.rest = false;
+      f.vx = (Math.random() * 2 - 1) * 230 * dpr * power;
+      f.vy = -(120 + Math.random() * 260) * dpr * power;
+    }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  }
+  function step(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#fff";
+    let moving = 0;
+    for (const f of flakes) {
+      if (!f.rest) {
+        moving++;
+        f.vx *= Math.pow(.18, dt); f.vy = f.vy * Math.pow(.25, dt) + 70 * dpr * dt;   // havo qarshiligi + sekin tushish
+        if (f.vy > 38 * dpr) f.vy = 38 * dpr;
+        f.s += dt * 2;
+        f.x += (f.vx + Math.sin(f.s) * 12 * dpr) * dt; f.y += f.vy * dt;
+        const dx = f.x - R, dy = f.y - R, d = Math.hypot(dx, dy), lim = R - f.r - 2 * dpr;
+        if (d > lim) { f.x = R + dx / d * lim; f.y = R + dy / d * lim; f.vx *= -.3; f.vy *= -.3; }
+        const g = groundY(f.x);
+        if (f.y >= g && f.vy > 0) { f.y = g - Math.random() * 7 * dpr; f.rest = true; }   // kichik qor uyumi
+      }
+      ctx.globalAlpha = f.rest ? .95 : .9;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    for (const f of fall) {                                     // mayin qor
+      f.s += dt * 1.4; f.y += f.v * dt; f.x += Math.sin(f.s) * 9 * dpr * dt;
+      if (f.y > groundY(f.x)) { f.y = -4 * dpr; f.x = Math.random() * W; }
+      const dx = f.x - R, dy = f.y - R;
+      if (dx * dx + dy * dy > (R - 2 * dpr) * (R - 2 * dpr)) continue;   // faqat shar ichida
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = open && !reduceMotion ? requestAnimationFrame(step) : 0;   // shar yopilganda to'xtaydi
+  }
+  let prev = null, lastShake = 0;
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+    if (prev) {
+      const j = Math.abs(a.x - prev.x) + Math.abs(a.y - prev.y) + Math.abs(a.z - prev.z), now = Date.now();
+      if (j > 16 && now - lastShake > 700) { lastShake = now; shake(Math.min(1.4, j / 22)); nextScene(); }
+    }
+    prev = { x: a.x, y: a.y, z: a.z };
+  }
+  function openGlobe() {
+    try { localStorage.setItem("lola-shar", "1"); } catch (e) {}
+    if (!tipDay) { btn.classList.remove("new"); $("#globeTip").classList.remove("show"); }
+    modal.hidden = false; void modal.offsetWidth; modal.classList.add("show"); open = true;
+    document.body.style.overflow = "hidden"; document.body.classList.add("globe-open");
+    requestAnimationFrame(() => { size(); init(); last = performance.now(); if (!raf) raf = requestAnimationFrame(step); setTimeout(() => shake(1), 450); });
+    lastSwitch = 0; nextScene();
+    deviceInfo().then(device => post("action", { what: "globe", place: PLACES[current].n, day: shownDay, device, me: isMe }));
+    try {
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        DeviceMotionEvent.requestPermission().then(r => { if (r === "granted") addEventListener("devicemotion", onMotion); }).catch(() => {});
+      } else addEventListener("devicemotion", onMotion);
+    } catch (e) {}
+  }
+  function closeGlobe() {
+    open = false; modal.classList.remove("show"); document.body.style.overflow = ""; document.body.classList.remove("globe-open");
+    removeEventListener("devicemotion", onMotion); prev = null;
+    setTimeout(() => { if (!open) modal.hidden = true; }, 450);
+  }
+  btn.addEventListener("click", openGlobe);
+  globe.addEventListener("click", () => { shake(1); nextScene(); });
+  $("#globeClose").addEventListener("click", closeGlobe);
+  $("#globeInfo").addEventListener("click", () => {          // muallif ismi faqat so'ralganda ko'rinadi
+    const c = $("#globeCredit"); c.hidden = !c.hidden; $("#globeInfo").setAttribute("aria-expanded", String(!c.hidden));
+  });
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeGlobe(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && open) closeGlobe(); });
+  addEventListener("resize", () => { if (open) { size(); init(); } });
+})();
 
 show(Math.min(Math.max(today, 0), TOTAL), false);
 tick(); setInterval(tick, 1000);
