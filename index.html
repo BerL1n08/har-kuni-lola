@@ -782,7 +782,14 @@ function drawPills(sel) {
 
 /* --- Kichik sehrlar --- */
 const params = new URLSearchParams(location.search);
-// Tun rejimi Navoiyda quyosh botishiga qarab: botgandan 35 daqiqa o'tib qorong'i tushadi,
+// Sayt qaysi shahar bo'yicha ishlaydi: ob-havo, haqiqiy qor va quyosh botishi.
+// Kamola tatilda Romitanda. Navoiyga qaytsa, CITY = CITIES.navoiy qilinadi.
+const CITIES = {
+  romitan: { name: "Romitanda", lat: 39.93, lon: 64.38 },
+  navoiy: { name: "Navoiyda", lat: 40.10, lon: 65.38 }
+};
+const CITY = CITIES.romitan;
+// Tun rejimi shu shaharda quyosh botishiga qarab: botgandan 35 daqiqa o'tib qorong'i tushadi,
 // ertalab chiqishidan 35 daqiqa oldin yorishadi (dekabrda ~17:50 – 07:20). Hisob telefonda, internetsiz.
 function sunTimes(d, lat, lon) {
   const r = Math.PI / 180;
@@ -798,7 +805,7 @@ function sunTimes(d, lat, lon) {
   return { rise: ms(Jt - w / 360), set: ms(Jt + w / 360) };
 }
 function isDark(now = new Date()) {
-  const t = sunTimes(now, 40.10, 65.38), gap = 35 * 60000;
+  const t = sunTimes(now, CITY.lat, CITY.lon), gap = 35 * 60000;
   return now.getTime() > t.set + gap || now.getTime() < t.rise - gap;
 }
 // Kompyuterda sinash: ?tun=1 yoki ?tun=0
@@ -1023,7 +1030,7 @@ function onBloomTap(e) {
 wrap.addEventListener("click", onBloomTap);
 wrap.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBloomTap(e); } });
 
-/* --- Navoiyda (yoki yakshanba Romitanda) haqiqiy qor yog'sa — sahifada ham qor yog'adi, gul barglari o'rniga --- */
+/* --- CITY shahrida haqiqiy qor yog'sa — sahifada ham qor yog'adi, gul barglari o'rniga --- */
 function startPageSnow() {
   if (reduceMotion || document.querySelector(".snowfall")) return;
   const cv = document.createElement("canvas"); cv.className = "snowfall"; cv.setAttribute("aria-hidden", "true");
@@ -1056,11 +1063,10 @@ function startPageSnow() {
 }
 if (isLocal && params.get("qor") === "1") startPageSnow();         // kompyuterda sinash uchun: ?qor=1
 
-/* --- Ob-havo (open-meteo.com, kalitsiz): hafta davomida Navoiy, yakshanba kuni Romitan (uyida) --- */
+/* --- Ob-havo (open-meteo.com, kalitsiz): CITY shahri bo'yicha --- */
 (async function weather() {
   try {
-    const sunday = (isLocal && params.has("yakshanba")) ? true : new Date().getDay() === 0;
-    const place = sunday ? { name: "Romitanda", lat: 39.93, lon: 64.38 } : { name: "Navoiyda", lat: 40.10, lon: 65.38 };
+    const place = CITY;
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
     const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + place.lat + "&longitude=" + place.lon + "&current=temperature_2m,weather_code,is_day&timezone=Asia%2FTashkent", { signal: ctl.signal });
     const c = (await r.json()).current; if (!c) return;
