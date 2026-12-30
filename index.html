@@ -153,6 +153,9 @@
   .globe-sound.off { color: rgba(255, 244, 214, .55); }
   /* Navoiyda haqiqiy qor yog'sa — sahifada ham qor */
   .snowfall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .salyut-btn { position: fixed; left: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); z-index: 21; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,214,120,.35); background: rgba(40,34,80,.72); font-size: 19px; line-height: 1; cursor: pointer; }
+  .globe-open .salyut-btn { visibility: hidden; }
   @media (prefers-reduced-motion: reduce) { .globe-btn.new::after, .globe.shake, .globe-wish.pop { animation: none; } }
   .badge {
     display: inline-block; padding: 6px 14px; border-radius: 999px;
@@ -1062,6 +1065,160 @@ function startPageSnow() {
   requestAnimationFrame(step);
 }
 if (isLocal && params.get("qor") === "1") startPageSnow();         // kompyuterda sinash uchun: ?qor=1
+
+/* --- 1-yanvar: mayin oltin uchqunlar. Lola ustidan bir marta sochiladi, keyin sekin yog'ib turadi --- */
+function startSparks() {
+  if (reduceMotion || document.querySelector(".sparks")) return;
+  const cv = document.createElement("canvas"); cv.className = "sparks"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d"), list = [], R = Math.random;
+  let W = 0, H = 0, dpr = 1, last = performance.now(), age = 0, burst = false;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  size(); addEventListener("resize", size);
+  // uchqun rasmi bir marta chiziladi: to'rt uchli yulduzcha va atrofida yog'du
+  function sprite(core, glow) {
+    const c = document.createElement("canvas"), n = 64, x = c.getContext("2d"); c.width = c.height = n; x.translate(n / 2, n / 2);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, n / 2); g.addColorStop(0, glow + ".55)"); g.addColorStop(.35, glow + ".16)"); g.addColorStop(1, glow + "0)");
+    x.fillStyle = g; x.fillRect(-n / 2, -n / 2, n, n); x.fillStyle = core; x.beginPath();
+    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2, b = a + Math.PI / 2; x.lineTo(Math.cos(a) * n * .42, Math.sin(a) * n * .42); x.quadraticCurveTo(0, 0, Math.cos(b) * n * .42, Math.sin(b) * n * .42); }
+    x.fill(); return c;
+  }
+  const night = sprite("#FFD766", "rgba(255,190,60,"), day = sprite("#E3A008", "rgba(255,190,40,");
+  const fall = Math.min(46, Math.round(innerWidth / 16));
+  for (let i = 0; i < fall; i++) list.push({ x: R() * W, y: R() * H, r: (3 + R() * R() * 8) * dpr, v: 12 + R() * 20, s: R() * 6.28, w: 1.4 + R() * 2.2, on: 0 });
+  function shower() {                                              // lola ustidan sochilish
+    const b = $("#bloom").getBoundingClientRect(), x = (b.left + b.width / 2) * dpr, y = (b.top + b.height * .35) * dpr;
+    for (let i = 0; i < 38; i++) { const a = -Math.PI / 2 + (R() - .5) * 2.5, p = (90 + R() * 210) * dpr; list.push({ x, y, vx: Math.cos(a) * p, vy: Math.sin(a) * p, r: (4 + R() * 7) * dpr, s: R() * 6.28, w: 5 + R() * 4, life: 2 + R() * 1.6, t: 0 }); }
+  }
+  function step(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t; age += dt;
+    if (!document.body.classList.contains("globe-open")) {         // shar ochiq paytda chizmaymiz
+      ctx.clearRect(0, 0, W, H);
+      if (!burst && age > 1.4) { burst = true; shower(); }
+      const img = document.body.classList.contains("nightmode") ? night : day;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const f = list[i]; f.s += dt * f.w; let a;
+        if (f.life) {
+          f.t += dt; if (f.t > f.life) { list.splice(i, 1); continue; }
+          f.vx *= Math.pow(.3, dt); f.vy = f.vy * Math.pow(.35, dt) + 75 * dpr * dt; f.x += f.vx * dt; f.y += f.vy * dt;
+          a = Math.min(1, f.t * 5) * (1 - f.t / f.life) * (.7 + .3 * Math.sin(f.s));
+        } else {
+          f.on = Math.min(1, f.on + dt * .5); f.y += f.v * dpr * dt; f.x += Math.sin(f.s * .35) * 9 * dpr * dt;
+          if (f.y > H + 12 * dpr) { f.y = -12 * dpr; f.x = R() * W; }
+          a = f.on * (.18 + .62 * Math.pow(.5 + .5 * Math.sin(f.s), 2));
+        }
+        ctx.globalAlpha = Math.max(0, a); ctx.drawImage(img, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if (dateOf(today).getMonth() === 0 && dateOf(today).getDate() === 1) startSparks();
+
+/* --- Salyut: faqat 1-yanvar 00:00 dan 00:30 gacha (telefon soati bo'yicha) --- */
+/* Ovozi: haqiqiy yozuvlar (freesound.org 336008 va 335983, CC0). Brauzer ovozni faqat ekranga birinchi bosilgandan keyin yoqadi; burchakdagi tugma o'chiradi. */
+function salyutSound() {
+  let ac = null, out = null, muted = false; const buf = [null, null], bang = [1.15, 1.5];   // bang: yozuvda portlash nechanchi soniyada
+  const files = ["salyut-1.mp3", "salyut-2.mp3"].map((u) => fetch(u).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null));
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "salyut-btn"; document.body.appendChild(btn);
+  const show = () => { const on = ac && !muted; btn.textContent = on ? "🔊" : "🔇"; btn.setAttribute("aria-label", on ? "Salyut ovozini o‘chirish" : "Salyut ovozini yoqish"); };
+  function wake() {
+    if (!ac) {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      ac = new A(); out = ac.createGain(); out.gain.setValueAtTime(.2, 0); out.gain.linearRampToValueAtTime(1, 9);   // ovoz 9 soniyada asta ko'tariladi
+      const c = ac.createDynamicsCompressor(); out.connect(c); c.connect(ac.destination);
+      files.forEach((p, k) => p.then((ab) => ab && ac.decodeAudioData(ab, (b) => {
+        const d = b.getChannelData(0); let n = Math.floor(b.sampleRate * .9); while (n < d.length && Math.abs(d[n]) < .5) n++;
+        if (n < d.length) bang[k] = n / b.sampleRate; buf[k] = b;
+      }, () => {})));
+    }
+    if (!muted && !document.hidden) ac.resume(); show();
+  }
+  const first = (e) => { if (!btn.contains(e.target)) wake(); removeEventListener("click", first, true); };
+  addEventListener("click", first, true);
+  btn.onclick = () => { if (!ac) { wake(); return; } muted = !muted; if (muted) ac.suspend(); else ac.resume(); show(); };
+  const vis = () => { if (ac) { if (document.hidden || muted) ac.suspend(); else ac.resume(); } };
+  document.addEventListener("visibilitychange", vis); show();
+  return {
+    lead(k, rate, fast) { return (fast ? .5 : bang[k] / rate) + Math.min(.25, (ac && ac.outputLatency) || 0); },     // raketa portlashdan qancha oldin uchadi
+    play(k, rate, vol, pan, fast) {
+      if (!buf[k] || ac.state !== "running" || muted) return;
+      const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = buf[k]; n.playbackRate.value = rate; g.gain.value = vol; n.connect(g);
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(out); } else g.connect(out);
+      n.start(0, fast ? Math.max(0, bang[k] - .5 * rate) : 0);      // tez raketa: yozuv portlashdan yarim soniya oldindan boshlanadi
+    },
+    end() { removeEventListener("click", first, true); document.removeEventListener("visibilitychange", vis); btn.remove(); if (ac) ac.close(); }
+  };
+}
+/* Boshida 10 soniya sokin otiladi (kirgan odam cho'chimasin), keyin ritm: 20 ta oddiy salyut juda tez ketma-ket, keyin 15 soniya sokinroq (yurak va oddiy navbatma-navbat), yana 20 talik...
+   calm.list: [turi, joyi]. Turi 0: keskin portlash, 1: katta, chirsillab yog'iladigan. Joyi 0 chap ... 2 o'ng */
+const SALYUT_FAST = { count: 20, gap: .12 }, SALYUT_CALM = { seconds: 15, count: 25, list: [[1, 1], [0, .1], [0, 1.9], [0, .7], [0, 1.5]] };
+function salyutTime(d) { return d.getMonth() === 0 && d.getDate() === 1 && d.getHours() === 0 && d.getMinutes() < 30; }
+function startSalyut(always) {
+  if (reduceMotion || document.querySelector(".salyut")) return;
+  const cv = document.createElement("canvas"); cv.className = "sparks salyut"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv); const snd = salyutSound();
+  const ctx = cv.getContext("2d"), R = Math.random, COL = ["255,206,92", "255,110,135", "255,206,92", "255,150,185", "255,232,190", "255,85,100"];
+  let W = 0, H = 0, dpr = 1, last = performance.now(), clock = -1.6, phrase = 0, beat = 8.4, queue = SALYUT_CALM.list.concat(SALYUT_CALM.list).map(([kind, side], i) => ({ at: i * .84, kind, heart: i % 2 ? 0 : 1, side: i > 4 ? 2 - side : side, rate: 1 })), hop = 0, rockets = [], bursts = [];
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  size(); addEventListener("resize", size);
+  function launch(q, T) {
+    const x = W * (.2 + q.side * .3 + (R() - .5) * .16), top = H * (q.fast ? .04 + R() * .22 : q.kind ? .16 + R() * .06 : (hop++ % 2 ? .22 : .08) + R() * .07), y0 = H + 8 * dpr;   // ekranning yuqori qismida ochiladi
+    rockets.push({ x, vx: (R() - .5) * 40 * dpr, top, T, t: 0, y0, kind: q.kind, heart: q.heart, fast: q.fast, c: COL[Math.floor(R() * COL.length)] });
+    snd.play(q.kind, q.rate, q.fast ? .85 : q.kind ? .95 : 1, (x / W * 2 - 1) * .7, q.fast);
+  }
+  function burst(x, y, c, big, heart, fast) {                       // yurak yoki oddiy sochilish; big: chirsillash ovozi bilan birga uzoqroq yog'iladi
+    const n = heart ? (big ? 104 : 54) : big ? 90 : 66, base = Math.min(W, H * .7) * (big ? .92 : fast ? .85 : .56) * (.92 + R() * .16), turn = (R() - .5) * .35, cs = Math.cos(turn), sn = Math.sin(turn), p = [];
+    for (let i = 0; i < n; i++) {
+      if (!heart) { const a = i / n * 6.2832 + R() * .12, v = base * 1.15 * Math.sqrt(.06 + R() * .94); p.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v }); continue; }
+      const inner = big && i % 4 === 3, a = i / n * 6.2832, m = base * (inner ? .55 : 1) * (.985 + R() * .03) / 16;
+      const hx = 16 * Math.pow(Math.sin(a), 3) * m, hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * m;
+      p.push({ x, y, vx: hx * cs - hy * sn, vy: hx * sn + hy * cs });
+    }
+    bursts.push({ p, t: 0, life: big ? 3.1 : fast ? 1.15 : 1.9, g: (big ? 50 : 40) * dpr, drag: big ? .16 : fast ? .045 : .12, tail: heart ? (big ? .08 : .05) : big ? .19 : fast ? .09 : .12, c: big && !heart ? COL[0] : c, x, y, big });
+  }
+  function step(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t; ctx.clearRect(0, 0, W, H);
+    const on = always || salyutTime(new Date());
+    if (!on && !rockets.length && !bursts.length) { cv.remove(); snd.end(); return; }                  // 00:30: oxirgisi so'nib, tozalanadi
+    if (!document.body.classList.contains("globe-open")) {                                  // shar ochiq paytda chizmaymiz
+      clock += dt;
+      while (!queue.length || queue[queue.length - 1].at < clock + 4) {
+        for (let i = 0; i < SALYUT_FAST.count; i++) { queue.push({ at: beat, kind: 0, fast: true, side: (i * .618 + phrase * .37) % 1 * 2.5 - .25, rate: .88 + R() * .26 }); beat += SALYUT_FAST.gap; }
+        const start = beat - SALYUT_FAST.gap, gap = SALYUT_CALM.seconds / SALYUT_CALM.count;
+        for (let i = 1; i < SALYUT_CALM.count; i++) {
+          const [kind, side] = SALYUT_CALM.list[(i - 1) % 5];
+          queue.push({ at: start + i * gap, kind, heart: i % 2, side: (phrase + Math.floor(i / 5)) % 2 ? 2 - side : side, rate: kind ? .96 + R() * .08 : .9 + R() * .2 });
+        }
+        beat = start + SALYUT_CALM.seconds;
+        phrase++;
+      }
+      queue = queue.filter((q) => { const T = q.at - clock; if (T > snd.lead(q.kind, q.rate, q.fast)) return true; if (on && T > .3) launch(q, T); return false; });
+      ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+      rockets = rockets.filter((k) => {
+        k.t += dt; const u = Math.min(1, k.t / k.T), e = 1 - (1 - u) * (1 - u), y = k.y0 + (k.top - k.y0) * e, b = k.y0 + (k.top - k.y0) * (1 - Math.pow(1 - Math.max(0, u - .09), 2));
+        const x = k.x + k.vx * k.t; ctx.strokeStyle = "rgba(255,226,160," + (.75 * (1 - u * .6)) + ")"; ctx.lineWidth = 1.8 * dpr; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - k.vx * .07, b); ctx.stroke();
+        if (u >= 1) { burst(x, y, k.c, k.kind === 1, k.heart, k.fast); return false; } return true;
+      });
+      bursts = bursts.filter((b) => {
+        b.t += dt; const q = b.t / b.life; if (q >= 1) return false;
+        const d = Math.pow(b.drag, dt), tail = b.tail * (1 + b.t * 1.6), a = Math.min(1, (1 - q) * 2.4) * (b.big ? (b.t < 1.5 ? .7 + .3 * Math.sin(b.t * 46) : .85) : 1);
+        if (b.t < .16) { const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 70 * dpr); g.addColorStop(0, "rgba(" + b.c + "," + (.55 * (1 - b.t / .16)) + ")"); g.addColorStop(1, "rgba(" + b.c + ",0)"); ctx.fillStyle = g; ctx.fillRect(b.x - 70 * dpr, b.y - 70 * dpr, 140 * dpr, 140 * dpr); }
+        ctx.beginPath();
+        for (const p of b.p) { p.vx *= d; p.vy = p.vy * d + b.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * tail, p.y - p.vy * tail); }
+        ctx.strokeStyle = "rgba(" + b.c + "," + a * .28 + ")"; ctx.lineWidth = 6.5 * dpr; ctx.stroke();
+        ctx.strokeStyle = "rgba(" + b.c + "," + a * .95 + ")"; ctx.lineWidth = 2.1 * dpr; ctx.stroke(); return true;
+      });
+      ctx.globalCompositeOperation = "source-over";
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if (isLocal && params.get("salyut") === "1") startSalyut(true);    // kompyuterda sinash uchun: ?salyut=1
+else if (salyutTime(new Date())) startSalyut(false);
 
 /* --- Ob-havo (open-meteo.com, kalitsiz): CITY shahri bo'yicha --- */
 (async function weather() {
